@@ -628,6 +628,11 @@ footer img{height:34px;width:auto}
   /* ── CHAT: mesmo fluxo do site do Stratum ────────────────────────────────
      Etapa 1: identificação (nome, e-mail, CNPJ, telefone). Etapa 2: conversa,
      com atualização a cada 5 s. Vai para a fila de Atendimento do Kratum. */
+  /* Ligar só depois que o Kratum aceitar chamadas de lincontabilidade.com.br
+     (CORS_ORIGINS) e direcionar as conversas para a fila da LIN. */
+  const CHAT_ATIVO = false;
+  if (!CHAT_ATIVO) { document.getElementById("chatFab").remove(); document.getElementById("chatP").remove(); }
+  if (CHAT_ATIVO) {
   const API = "https://stratum.app.br/api/site-chat";
   const CHAVE = "lin_chat_sessao";
   const $ = id => document.getElementById(id);
@@ -738,6 +743,7 @@ footer img{height:34px;width:auto}
     } catch (x) { erro(x.message || "Não foi possível enviar o arquivo."); }
   });
   if (sessao) { puxar(); setTimeout(puxar, 0); }
+  }
 }
 </script>
 </body>
