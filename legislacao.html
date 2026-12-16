@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legislação da Reforma Tributária · LIN</title>
+<meta name="description" content="Mapa histórico de todos os atos da Reforma Tributária, da EC 132/2023 aos atos mais recentes da Receita Federal, com o texto integral.">
+<link rel="canonical" href="https://lincontabilidade.com.br/legislacao.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Legislação da Reforma Tributária · LIN">
+<meta property="og:description" content="Mapa histórico de todos os atos da Reforma Tributária, da EC 132/2023 aos atos mais recentes da Receita Federal, com o texto integral.">
+<meta property="og:url" content="https://lincontabilidade.com.br/legislacao.html">
+<meta property="og:image" content="https://lincontabilidade.com.br/assets/og.png">
+<meta name="theme-color" content="#0B0F12">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600;62..125,900&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="util">
+    <div class="in">
+      <span class="seg mono"><a href="./#industria" style="text-decoration:none">Indústria</a> · <a href="./#transporte" style="text-decoration:none">Transporte</a></span>
+      <nav aria-label="Acessos rápidos">
+        <a href="./#consultas"><i style="background:var(--tl)"></i>Consultas úteis</a>
+        <a href="https://app.gestta.com.br" rel="noopener"><i style="background:var(--fl)"></i>Gestta · área do cliente</a>
+        <a href="https://www.dominioweb.com.br/" rel="noopener"><i style="background:#fff"></i>Domínio Web</a>
+        <a href="https://stratum.app.br/login" rel="noopener"><i style="background:var(--cl)"></i>Stratum · entrar</a>
+      </nav>
+    </div>
+  </div>
+  <div class="in bar">
+    <a class="logo" href="./" aria-label="LIN, início"><img src="assets/lin-logo-branco.png" width="618" height="160" alt="LIN · Tributos, Finanças, Contabilidade"></a>
+    <nav aria-label="Principal">
+      <a class="hide-m" href="./#especialidade">Especialidade</a>
+      <a class="hide-m" href="./#incentivos">Incentivos fiscais</a>
+      <a class="hide-m" href="./#areas">Áreas</a>
+      <a href="reforma.html">Reforma Tributária</a>
+      <a href="legislacao.html" aria-current="page">Legislação</a>
+      <a class="hide-m" href="./#consultas">Consultas</a>
+      <a class="hide-m" href="./#contato">Contato</a>
+      <a class="btn btn-o btn-sm" href="https://painel.lincontabilidade.com.br/#painel_cliente" rel="noopener">Meu painel</a>
+      <a class="btn btn-w" href="https://stratum.app.br/login" rel="noopener">Entrar no Stratum</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="in">
+    <p class="kicker mono">Legislação na íntegra</p>
+    <h1>Todos os atos da Reforma Tributária, <b>do começo até hoje.</b></h1>
+    <p class="lede">O mapa histórico de cada emenda, lei, decreto, instrução normativa, ato conjunto e nota técnica do IBS, da CBS e do Imposto Seletivo, desde a Emenda Constitucional 132/2023. Cada ato leva ao texto integral no site oficial.</p>
+    <div class="anos" id="anos" aria-label="Atos por ano"></div>
+  </div>
+  <div class="tri" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<div class="lfil">
+  <div class="in">
+    <label class="hp" for="lBusca">Buscar ato</label>
+    <input id="lBusca" type="search" placeholder="Buscar: número, assunto, órgão…" autocomplete="off">
+    <div class="chips" id="lTipos" role="group" aria-label="Filtrar por tipo"></div>
+    <span class="tot mono" id="lTot" aria-live="polite"></span>
+  </div>
+</div>
+
+<section class="band" style="padding-top:8px">
+  <div class="in">
+    <div class="leg"><span class="m">Marco da reforma</span><span class="n">Publicado nos últimos 30 dias</span><span>Demais atos</span></div>
+    <div id="mapa"></div>
+    <p class="vazio" id="lVazio" hidden>Nenhum ato encontrado com esse filtro.</p>
+    <p class="aviso" id="lAtual"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <img src="assets/lin-logo-branco.png" width="618" height="160" alt="LIN · Tributos, Finanças, Contabilidade">
+    <p id="rodape" style="margin:0;line-height:1.6;text-align:right"><b style="color:#fff;font-weight:600">LIN Soluções para Empresas Ltda</b><br>CNPJ 20.609.209/0001-64<br>Rua Cerejeira, 280, Sala 814, Ed. Prima Città Business, Bloco I, Movelar, Linhares/ES, 29906-014<br>© 2026 LIN</p>
+  </div>
+</footer>
+<script src="assets/atos.js"></script>
+<script>
+{
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const sem = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const dt = d => { const [a, m, dd] = d.split("-"); return `${dd} ${MES[+m - 1]} ${a}`; };
+  const atos = (window.ATOS || []).slice().sort((a, b) => a.data.localeCompare(b.data));
+  const GRUPO = t => t;
+  const GRUPOS = ["Todos", ...["Leis","Decretos e portarias MF","Receita Federal","Atos conjuntos","Comitê Gestor","Simples Nacional","Notas técnicas"].filter(g => atos.some(a => a.grupo === g))];
+  const hoje = new Date(), lim = new Date(hoje - 30 * 864e5).toISOString().slice(0, 10);
+  let grp = "Todos";
+  const busca = document.getElementById("lBusca"), tipos = document.getElementById("lTipos"), mapa = document.getElementById("mapa");
+  tipos.innerHTML = GRUPOS.map(g => `<button type="button" aria-pressed="${g === grp}" data-g="${g}">${g}</button>`).join("");
+  tipos.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; grp = b.dataset.g;
+    tipos.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); pintar(); });
+  busca.addEventListener("input", pintar);
+
+  function pintar() {
+    const q = sem(busca.value.trim());
+    const vis = atos.filter(a => (grp === "Todos" || a.grupo === grp) &&
+      (!q || sem([a.tipo, a.orgao, a.titulo, a.resumo].join(" ")).includes(q)));
+    const porAno = {};
+    vis.forEach(a => (porAno[a.data.slice(0, 4)] ||= []).push(a));
+    const anos = Object.keys(porAno).sort();
+    const tri = {};
+    vis.forEach(a => { const k = a.data.slice(0, 4) + "T" + Math.ceil(+a.data.slice(5, 7) / 3); tri[k] = (tri[k] || 0) + 1; });
+    const ks = []; if (vis.length) { const ini = vis[0].data, fim = vis[vis.length - 1].data;
+      for (let y = +ini.slice(0, 4); y <= +fim.slice(0, 4); y++) for (let t = 1; t <= 4; t++) {
+        const k = y + "T" + t; if (k >= ini.slice(0, 4) + "T" + Math.ceil(+ini.slice(5, 7) / 3) && k <= fim.slice(0, 4) + "T" + Math.ceil(+fim.slice(5, 7) / 3)) ks.push(k); } }
+    const max = Math.max(1, ...ks.map(k => tri[k] || 0));
+    document.getElementById("anos").innerHTML = ks.map(k => { const n = tri[k] || 0, y = k.slice(0, 4);
+      return `<a href="#a${y}" title="${n} ${n === 1 ? "ato" : "atos"} no ${k.slice(5)}º trimestre de ${y}"><span>${n || ""}</span><i style="height:${n ? Math.max(4, Math.round(n / max * 80)) : 0}px"></i><b>${k.slice(4)}<br>${y}</b></a>`; }).join("");
+    mapa.innerHTML = anos.map(y => `<div class="ano" id="a${y}"><h2>${y} <small>${porAno[y].length} ${porAno[y].length === 1 ? "ato" : "atos"}</small></h2><ol class="tlv">${
+      porAno[y].map(a => `<li class="ato${a.marco ? " marco" : a.data >= lim ? " novo" : ""}">
+        <span class="dt">${dt(a.data)}</span><span class="tp">${esc(a.tipo)}</span>
+        <h3>${esc(a.titulo)}</h3><p>${esc(a.resumo)}</p>
+        ${a.url ? `<a class="int" href="${esc(a.url)}" rel="noopener" target="_blank">Texto integral ↗</a>` : `<small>Link do texto oficial em conferência pela LIN.</small>`}
+        <small>${esc(a.orgao)}</small></li>`).join("")}</ol></div>`).join("");
+    document.getElementById("lTot").textContent = `${vis.length} de ${atos.length} atos`;
+    document.getElementById("lVazio").hidden = vis.length > 0;
+  }
+  pintar();
+  document.getElementById("lAtual").textContent = window.ATOS_ATUALIZADO ? `Atualizado em ${window.ATOS_ATUALIZADO}. Os resumos são orientativos; vale sempre o texto oficial.` : "";
+}
+</script>
+</body>
+</html>
