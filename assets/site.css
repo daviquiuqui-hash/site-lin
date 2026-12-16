@@ -279,7 +279,7 @@ nav a[aria-current=page]{color:var(--w);box-shadow:inset 0 -2px 0 var(--cl)}
 .fim{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 
 /* legislação: mapa histórico */
-.lfil{position:sticky;top:110px;z-index:5;background:var(--w);border-bottom:1px solid var(--line);padding-block:14px}
+.lfil{background:var(--w);border-bottom:1px solid var(--line);padding-block:14px}
 .lfil .in{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .lfil input{font:16px var(--body);min-height:44px;width:min(320px,100%);padding:0 14px;border:1px solid #9aa2a7;border-radius:4px}
 .lfil input:focus{outline:3px solid var(--cl);outline-offset:1px}
@@ -311,3 +311,11 @@ nav a[aria-current=page]{color:var(--w);box-shadow:inset 0 -2px 0 var(--cl)}
 .leg .m::before{background:var(--cl);border-color:var(--cl)}
 .leg .n::before{background:var(--tl);border-color:var(--tl)}
 @media (max-width:900px){.check{grid-template-columns:minmax(0,1fr)}.lfil{position:static}.lfil .tot{margin-left:0}}
+.ato .tp.ac{background:var(--t);margin-left:6px}
+.leg .a::before{background:var(--t);border-color:var(--t);width:22px;height:11px;border:0}
+.lfil .chips{flex-wrap:wrap}
+.lfil .chips button.as{font:600 14px var(--body);padding:0 14px}
+.lfil .chips button.as small{font:500 12px var(--mono);opacity:.7;margin-left:4px}
+.lfil .chips button.as[aria-pressed=true]{background:var(--t);border-color:var(--t)}
+.ato .tp.tb{background:var(--w);color:var(--k);border:1px solid var(--k);padding:2px 7px;margin-left:6px}
+.lfil .chips button.tr[aria-pressed=true]{background:var(--c);border-color:var(--c)}

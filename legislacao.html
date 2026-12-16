@@ -55,7 +55,7 @@
   <div class="in">
     <p class="kicker mono">Legislação na íntegra</p>
     <h1>Todos os atos da Reforma Tributária, <b>do começo até hoje.</b></h1>
-    <p class="lede">O mapa histórico de cada emenda, lei, decreto, instrução normativa, ato conjunto e nota técnica do IBS, da CBS e do Imposto Seletivo, desde a Emenda Constitucional 132/2023. Cada ato leva ao texto integral no site oficial.</p>
+    <p class="lede">O mapa histórico de cada emenda, lei, decreto, instrução normativa, ato conjunto e nota técnica do IBS, da CBS e do Imposto Seletivo, desde a Emenda Constitucional 132/2023, mais os atos do Comitê Gestor do IBS e do Espírito Santo. Cada ato leva ao texto integral no site oficial.</p>
     <div class="anos" id="anos" aria-label="Atos por ano"></div>
   </div>
   <div class="tri" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -65,6 +65,8 @@
   <div class="in">
     <label class="hp" for="lBusca">Buscar ato</label>
     <input id="lBusca" type="search" placeholder="Buscar: número, assunto, órgão…" autocomplete="off">
+    <div class="chips" id="lAss" role="group" aria-label="Filtrar por assunto"></div>
+    <div class="chips" id="lTrib" role="group" aria-label="Filtrar por tributo"></div>
     <div class="chips" id="lTipos" role="group" aria-label="Filtrar por tipo"></div>
     <span class="tot mono" id="lTot" aria-live="polite"></span>
   </div>
@@ -72,7 +74,7 @@
 
 <section class="band" style="padding-top:8px">
   <div class="in">
-    <div class="leg"><span class="m">Marco da reforma</span><span class="n">Publicado nos últimos 30 dias</span><span>Demais atos</span></div>
+    <div class="leg"><span class="m">Marco da reforma</span><span class="n">Publicado nos últimos 30 dias</span><span class="a">Obrigação acessória: documentos fiscais, declarações, notas técnicas e cadastro</span><span>Demais atos</span></div>
     <div id="mapa"></div>
     <p class="vazio" id="lVazio" hidden>Nenhum ato encontrado com esse filtro.</p>
     <p class="aviso" id="lAtual"></p>
@@ -95,7 +97,7 @@
   const dt = d => { const [a, m, dd] = d.split("-"); return `${dd} ${MES[+m - 1]} ${a}`; };
   const atos = (window.ATOS || []).slice().sort((a, b) => a.data.localeCompare(b.data));
   const GRUPO = t => t;
-  const GRUPOS = ["Todos", ...["Leis","Decretos e portarias MF","Receita Federal","Atos conjuntos","Comitê Gestor","Simples Nacional","Notas técnicas"].filter(g => atos.some(a => a.grupo === g))];
+  const GRUPOS = ["Todos", ...["Leis","Decretos e portarias MF","Receita Federal","Atos conjuntos","Comitê Gestor","Simples Nacional","Notas técnicas","Espírito Santo"].filter(g => atos.some(a => a.grupo === g))];
   const hoje = new Date(), lim = new Date(hoje - 30 * 864e5).toISOString().slice(0, 10);
   let grp = "Todos";
   const busca = document.getElementById("lBusca"), tipos = document.getElementById("lTipos"), mapa = document.getElementById("mapa");
@@ -103,11 +105,24 @@
   tipos.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; grp = b.dataset.g;
     tipos.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); pintar(); });
   busca.addEventListener("input", pintar);
+  const TRIB = [["Todos", "Todos os tributos"], ["IBS", "IBS"], ["CBS", "CBS"], ["IS", "Imposto Seletivo"]];
+  const qs = new URLSearchParams(location.search);
+  let trib = TRIB.some(([k]) => k === qs.get("tributo")) ? qs.get("tributo") : "Todos";
+  const lTrib = document.getElementById("lTrib");
+  lTrib.innerHTML = TRIB.map(([k, r]) => `<button type="button" class="as tr" aria-pressed="${k === trib}" data-t="${k}">${r} <small>${k === "Todos" ? atos.length : atos.filter(a => (a.tributos || []).includes(k)).length}</small></button>`).join("");
+  lTrib.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; trib = b.dataset.t;
+    lTrib.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); pintar(); });
+  const ASS = [["Todos", "Todos os assuntos"], ["ac", "Obrigações acessórias"], ["pr", "Tributo e regras"]];
+  let ass = new URLSearchParams(location.search).get("assunto") === "acessorias" ? "ac" : "Todos";
+  const lAss = document.getElementById("lAss");
+  lAss.innerHTML = ASS.map(([k, r]) => `<button type="button" class="as" aria-pressed="${k === ass}" data-a="${k}">${r} <small>${k === "Todos" ? atos.length : atos.filter(a => (k === "ac") === !!a.acessoria).length}</small></button>`).join("");
+  lAss.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ass = b.dataset.a;
+    lAss.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); pintar(); });
 
   function pintar() {
     const q = sem(busca.value.trim());
-    const vis = atos.filter(a => (grp === "Todos" || a.grupo === grp) &&
-      (!q || sem([a.tipo, a.orgao, a.titulo, a.resumo].join(" ")).includes(q)));
+    const vis = atos.filter(a => (grp === "Todos" || a.grupo === grp) && (ass === "Todos" || (ass === "ac") === !!a.acessoria) && (trib === "Todos" || (a.tributos || []).includes(trib)) &&
+      (!q || sem([a.tipo, a.orgao, a.titulo, a.resumo, ...(a.tributos || [])].join(" ")).includes(q)));
     const porAno = {};
     vis.forEach(a => (porAno[a.data.slice(0, 4)] ||= []).push(a));
     const anos = Object.keys(porAno).sort();
@@ -121,9 +136,9 @@
       return `<a href="#a${y}" title="${n} ${n === 1 ? "ato" : "atos"} no ${k.slice(5)}º trimestre de ${y}"><span>${n || ""}</span><i style="height:${n ? Math.max(4, Math.round(n / max * 80)) : 0}px"></i><b>${k.slice(4)}<br>${y}</b></a>`; }).join("");
     mapa.innerHTML = anos.map(y => `<div class="ano" id="a${y}"><h2>${y} <small>${porAno[y].length} ${porAno[y].length === 1 ? "ato" : "atos"}</small></h2><ol class="tlv">${
       porAno[y].map(a => `<li class="ato${a.marco ? " marco" : a.data >= lim ? " novo" : ""}">
-        <span class="dt">${dt(a.data)}</span><span class="tp">${esc(a.tipo)}</span>
+        <span class="dt">${dt(a.data)}</span><span class="tp">${esc(a.tipo)}</span>${(a.tributos || []).map(t => `<span class="tp tb">${t}</span>`).join("")}${a.acessoria ? `<span class="tp ac">Obrigação acessória</span>` : ""}
         <h3>${esc(a.titulo)}</h3><p>${esc(a.resumo)}</p>
-        ${a.url ? `<a class="int" href="${esc(a.url)}" rel="noopener" target="_blank">Texto integral ↗</a>` : `<small>Link do texto oficial em conferência pela LIN.</small>`}
+        ${a.url ? `<a class="int" href="${esc(a.url)}" rel="noopener" target="_blank">Texto integral${a.fonte ? " (" + esc(a.fonte) + ")" : ""} ↗</a>${a.nota ? `<small>${esc(a.nota)}</small>` : ""}` : `<small>Link do texto oficial em conferência pela LIN.</small>`}
         <small>${esc(a.orgao)}</small></li>`).join("")}</ol></div>`).join("");
     document.getElementById("lTot").textContent = `${vis.length} de ${atos.length} atos`;
     document.getElementById("lVazio").hidden = vis.length > 0;
