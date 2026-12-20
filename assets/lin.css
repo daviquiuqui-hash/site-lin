@@ -196,29 +196,6 @@ header.sc,header.mo{background:rgba(11,15,18,.86);backdrop-filter:saturate(1.3) 
 .passo p{color:var(--mute);font-size:15.5px;margin-top:8px}
 
 /* consultas (seção clara) */
-.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
-@media (max-width:1000px){.cg{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.cg{grid-template-columns:1fr}}
-.box{background:var(--w);border:1px solid #dde4e7;border-radius:var(--r);padding:26px}
-.box h3{font-size:18px}
-.box ul{list-style:none;margin:14px 0 0;padding:0}
-.box li a{display:block;padding:10px 0;border-top:1px solid #e3e8ea;text-decoration:none;font-size:15px;font-weight:500}
-.box li a span{display:block;font-weight:300;color:#55616a;font-size:13.5px}
-.box li a:hover{color:var(--f)}
-details.uf{grid-column:1/-1;background:var(--w);border:1px solid #dde4e7;border-radius:var(--r);padding:0 26px}
-details.uf summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font:600 18px var(--head)}
-details.uf summary::after{content:"+";font:300 26px var(--body);transition:transform .25s}
-details.uf[open] summary::after{transform:rotate(45deg)}
-.uf-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:16px}
-.uf-f input{flex:1 1 220px;height:44px;border:1px solid #d3dade;border-radius:999px;padding:0 18px;font:400 15px var(--body)}
-.uf-f button{height:36px;padding:0 14px;border-radius:999px;border:1px solid #d3dade;background:var(--w);font:400 14px var(--body);cursor:pointer}
-.uf-f button[aria-pressed=true]{background:var(--k);color:var(--w);border-color:var(--k)}
-.ufl{list-style:none;margin:0;padding:0 0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px}
-.ufl li{display:flex;gap:14px;padding:12px 0;border-top:1px solid #e3e8ea;font-size:15px}
-.ufl .sig{font:500 13px var(--mono);color:var(--f);width:26px;padding-top:2px}
-.ufl b{font-weight:500;display:block}
-.ufl a{display:inline-block;margin-right:12px;color:var(--f);font-size:14px}
-.ufl small{display:block;color:#55616a;font-size:13px}
 .aviso{color:#7a868d;font-size:13px;margin-top:18px}
 
 /* contato (verde) */
@@ -388,3 +365,49 @@ footer img{height:34px;width:auto}
 .garante li b{font-weight:600}
 .garante .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .t-claro .btn-o{border-color:#9aa6ac;color:var(--k)}
+
+/* Certidões: ícone no topo + painel lateral */
+.cert-b{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background .2s,border-color .2s;margin-right:-14px}
+.cert-b:hover,.cert-b[aria-expanded=true]{background:rgba(76,194,122,.18);border-color:var(--cl)}
+.cert-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cert-b span{display:none}
+@media (max-width:1100px){
+  .cert-b{width:auto;height:auto;border:0;border-radius:0;background:none;justify-content:flex-start;gap:12px;padding:14px 0;margin:0;border-bottom:1px solid rgba(255,255,255,.08);font:400 16px var(--body)}
+  .cert-b span{display:inline}
+}
+.cert-f{position:fixed;inset:0;z-index:40;background:rgba(5,8,10,.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.25s}
+.cert-f.on{opacity:1;visibility:visible}
+.cert{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(520px,100vw);background:#fff;color:var(--k);display:flex;flex-direction:column;box-shadow:-30px 0 70px -30px rgba(0,0,0,.7);transform:translateX(104%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+.cert.on{transform:none;visibility:visible}
+.cert-h{position:relative;padding:26px 64px 22px 26px;background:var(--azul);color:#fff;flex:none}
+.cert-h::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--tl),var(--fl),var(--cl))}
+.cert-h b{display:block;font:600 21px var(--head)}
+.cert-h span{color:#a9b9cc;font-size:13.5px}
+.cert .cx-x{top:20px;right:18px}
+.cert-b-{overflow:auto;padding:6px 26px 30px;flex:1}
+.cert h3{font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--f);margin:24px 0 6px}
+.cert h3 small{color:#7a868d;letter-spacing:.06em;margin-left:6px}
+.cert-l{list-style:none;margin:0;padding:0}
+.cert-l a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid #e3e8ea;text-decoration:none;font-size:15px;font-weight:500;color:var(--k)}
+.cert-l a span{font-weight:300;color:#55616a;font-size:13px;text-align:right}
+.cert-l a:hover{color:var(--f)}
+.cert-q{width:100%;height:44px;border:1px solid #d3dade;border-radius:999px;padding:0 18px;font:400 15px var(--body);margin-top:6px}
+.cert-r{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.cert-r button{height:32px;padding:0 12px;border-radius:999px;border:1px solid #d3dade;background:#fff;font:400 13px var(--body);cursor:pointer;color:var(--k)}
+.cert-r button[aria-pressed=true]{background:var(--k);color:#fff;border-color:var(--k)}
+.cert-uf{list-style:none;margin:0;padding:0}
+.cert-uf li{display:flex;gap:14px;padding:11px 0;border-top:1px solid #e3e8ea;font-size:15px}
+.cert-uf .sig{font:500 13px var(--mono);color:var(--f);width:26px;padding-top:2px;flex:none}
+.cert-uf b{font-weight:500;display:block}
+.cert-uf a{display:inline-block;margin-right:12px;color:var(--f);font-size:14px}
+.cert-uf small{display:block;color:#55616a;font-size:13px}
+.cert-v,.cert-n{font-size:12.5px;color:#7a868d;margin-top:14px}
+/* Segmentos como links para as páginas próprias */
+a.sg,a.ot{display:block;color:inherit;text-decoration:none}
+a.sg{transition:border-color .3s,transform .3s}
+a.sg:hover{border-color:rgba(255,255,255,.4);transform:translateY(-3px)}
+a.ot b{color:var(--cl);font-weight:500}
+.sg .mais{display:inline-block;margin-top:26px;font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--cl)}
+.outros.o3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.outros.o3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.outros.o3{grid-template-columns:1fr}}
