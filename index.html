@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LIN · Contabilidade para indústria e transporte</title>
-<meta name="description" content="Contabilidade especializada em indústria e transporte. A LIN organiza tributos, finanças e contabilidade da fábrica e da transportadora em um só sistema de controle.">
+<meta name="description" content="A contabilidade das contabilidades: especialistas em indústria e transporte e retaguarda técnica para escritórios contábeis.">
 <link rel="canonical" href="https://lincontabilidade.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -12,311 +12,629 @@
 <meta property="og:description" content="Tributos, finanças e contabilidade para indústria e transporte.">
 <meta property="og:url" content="https://lincontabilidade.com.br/">
 <meta property="og:image" content="https://lincontabilidade.com.br/assets/og.png">
-<meta name="theme-color" content="#0B0F12">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600;62..125,900&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Marca LIN: preto e branco mandam, a cor só organiza.
+   Azul-aço = Tributos, verde-petróleo = Finanças, verde = Contabilidade. */
+:root{
+  --k:#0B0F12;--w:#fff;--bg:#fafbfb;--line:#e6e9eb;--mute:#5d666c;--soft:#8a9398;
+  --t:#1F3A5F;--f:#0E5E5B;--c:#1E7B45;--tl:#5B8BC9;--fl:#2FB3A8;--cl:#4CC27A;
+  --head:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Inter","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono","SF Mono",Menlo,monospace;
+  --r:18px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--w);color:var(--k);font:300 17px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 b,h2 b{font-weight:800}
+h2{font-size:clamp(30px,4vw,60px)}
+h3{font-size:21px;font-weight:600}
+.in{width:100%;max-width:1680px;margin:0 auto;padding:0 max(5vw,16px)}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.k::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--tl),var(--fl),var(--cl))}
+.lede{font-size:clamp(17px,1.5vw,21px);color:var(--mute);max-width:64ch;margin-top:18px}
+section{padding:clamp(72px,10vw,128px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:500 15px var(--body);text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn-k{background:var(--k);color:var(--w)}.btn-k:hover{background:#2b3237}
+.btn-o{border-color:#cfd5d8;color:var(--k);background:rgba(255,255,255,.6)}.btn-o:hover{border-color:var(--k)}
+.btn-w{background:var(--w);color:var(--k)}.btn-w:hover{background:#e9ecee}
+.btn-g{border-color:rgba(255,255,255,.3);color:var(--w)}.btn-g:hover{border-color:var(--w)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--fl);outline-offset:3px}
+
+/* topo: fino, claro, fica translúcido ao rolar */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+header.sc{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo img{height:38px;width:auto}
+.menu{display:flex;align-items:center;gap:28px}
+.menu .btn{min-height:42px;padding:0 20px}
+.menu>a:not(.btn),.dd>button{font:400 15px var(--body);color:var(--k);text-decoration:none;background:none;border:0;padding:8px 0;cursor:pointer;position:relative;white-space:nowrap}
+.menu>a:not(.btn)::after,.dd>button::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--k);transition:right .3s}
+.menu>a:not(.btn):hover::after,.dd>button:hover::after,.dd.open>button::after{right:0}
+.dd{position:relative}
+.dd>button span{display:inline-block;margin-left:6px;font-size:11px;transition:transform .25s}
+.dd.open>button span{transform:rotate(180deg)}
+.dd-p{position:absolute;top:calc(100% + 14px);right:-12px;min-width:260px;background:var(--w);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px -18px rgba(11,15,18,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.22s}
+.dd.open .dd-p{opacity:1;visibility:visible;transform:none}
+.dd-p a{display:flex;flex-direction:column;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500}
+.dd-p a small{font-weight:300;color:var(--mute);font-size:13px}
+.dd-p a:hover{background:var(--bg)}
+.hamb{display:none;background:none;border:0;width:44px;height:44px;padding:10px;cursor:pointer}
+.hamb i{display:block;height:1.5px;background:var(--k);margin:6px 0;transition:.3s}
+@media (max-width:1060px){
+  .hamb{display:block}
+  .menu{position:fixed;inset:76px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--w);padding:8px max(4vw,16px) 24px;border-bottom:1px solid var(--line);max-height:calc(100dvh - 76px);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s}
+  header.mo .menu{opacity:1;visibility:visible;transform:none}
+  header.mo{background:var(--w)}
+  .menu>a:not(.btn),.dd>button{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;width:100%;font-size:17px}
+  .menu>a:not(.btn)::after,.dd>button::after{display:none}
+  .dd-p{position:static;box-shadow:none;border:0;padding:0 0 8px;display:none;opacity:1;visibility:visible;transform:none}
+  .dd.open .dd-p{display:block}
+  .menu .btn{margin-top:18px;justify-content:center}
+}
+
+/* hero com fundo em movimento */
+.hero{position:relative;min-height:min(100dvh,900px);display:flex;align-items:center;padding:140px 0 90px;overflow:hidden;background:var(--bg)}
+.fundo{position:absolute;inset:-20%;z-index:0;filter:blur(70px) saturate(1.1);opacity:.55;pointer-events:none}
+.fundo i{position:absolute;border-radius:50%;mix-blend-mode:multiply}
+.fundo i:nth-child(1){width:46vw;height:46vw;left:8%;top:10%;background:radial-gradient(circle,var(--tl) 0,transparent 68%);animation:a1 26s ease-in-out infinite alternate}
+.fundo i:nth-child(2){width:40vw;height:40vw;right:6%;top:4%;background:radial-gradient(circle,var(--fl) 0,transparent 68%);animation:a2 31s ease-in-out infinite alternate}
+.fundo i:nth-child(3){width:38vw;height:38vw;left:38%;bottom:2%;background:radial-gradient(circle,var(--cl) 0,transparent 68%);animation:a3 23s ease-in-out infinite alternate}
+@keyframes a1{to{transform:translate(18vw,12vh) scale(1.15)}}
+@keyframes a2{to{transform:translate(-16vw,18vh) scale(.9)}}
+@keyframes a3{to{transform:translate(-12vw,-16vh) scale(1.2)}}
+.linhas{position:absolute;inset:0;z-index:0;opacity:.5;background-image:linear-gradient(rgba(11,15,18,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(11,15,18,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+.hero .in{position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,6.6vw,108px);max-width:16ch}
+.hero .lede{max-width:50ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin-top:56px}
+.seg a{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:400;backdrop-filter:blur(6px);transition:border-color .25s}
+.seg a:hover{border-color:var(--k)}
+.seg a b{font-weight:500}
+.seg i{width:8px;height:8px;border-radius:50%}
+.rolar{position:absolute;left:50%;bottom:26px;z-index:1;width:22px;height:36px;border:1px solid #b9c1c5;border-radius:12px;transform:translateX(-50%)}
+.rolar::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--mute);transform:translateX(-50%);animation:rl 2s ease-in-out infinite}
+@keyframes rl{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* áreas */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:52px}
+.card{position:relative;padding:30px 26px 28px;border:1px solid var(--line);border-radius:var(--r);background:var(--w);transition:transform .35s,box-shadow .35s,border-color .35s;overflow:hidden}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(11,15,18,.35);border-color:transparent}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--cc,var(--fl));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.card:hover::before{transform:scaleX(1)}
+.card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cc,var(--fl)) 14%,#fff);margin-bottom:22px}
+.card .ic svg{width:20px;height:20px;stroke:var(--cc,var(--fl));fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--mute);font-size:15.5px;margin-top:10px}
+
+/* números */
+.nums{background:var(--k);color:var(--w);position:relative;overflow:hidden}
+.nums .fundo{opacity:.35;filter:blur(90px)}
+.nums .fundo i{mix-blend-mode:screen}
+.nums .in{position:relative;z-index:1}
+.nums .k{color:#9aa2a7}
+.ng{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px 28px;margin-top:44px}
+.n b{display:block;font:300 clamp(44px,5.4vw,68px)/1 var(--head);letter-spacing:-.02em}
+.n b small{font-size:.45em;font-weight:400;margin-right:4px}
+.n span{display:block;color:#b8c0c4;font-size:15px;margin-top:12px;max-width:24ch}
+.n.pend b{color:#5d666c}
+.n.pend b::after{content:"a preencher";display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fl);margin-top:8px}
+
+/* segmentos */
+.segs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:52px}
+@media (max-width:820px){.segs{grid-template-columns:1fr}}
+.sg{padding:clamp(28px,4vw,44px);border-radius:24px;background:var(--bg);border:1px solid var(--line)}
+.sg h3{font-size:clamp(24px,2.6vw,32px);font-weight:400}
+.sg h3 b{font-weight:700}
+.sg ul{list-style:none;margin:26px 0 0;padding:0}
+.sg li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+.sg li span{color:var(--mute);text-align:right}
+
+
+/* escritórios parceiros */
+.esc{position:relative;overflow:hidden;background:var(--t);color:var(--w)}
+.esc .fundo{opacity:.45;filter:blur(90px)}
+.esc .fundo i{mix-blend-mode:screen}
+.esc .in{position:relative;z-index:1}
+.esc .k{color:#b9c8dc}
+.esc .lede{color:#d3dce8}
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:48px}
+@media (max-width:900px){.eg{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.eg{grid-template-columns:1fr}}
+.eg div{padding:24px;border-radius:var(--r);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);transition:background .3s}
+.eg div:hover{background:rgba(255,255,255,.12)}
+.eg b{display:block;font:600 18px var(--head)}
+.eg span{display:block;color:#c8d3e1;font-size:15px;margin-top:6px}
+.sela{margin-top:28px;color:#d3dce8;font-size:16px}
+.sela b{color:var(--w);font-weight:600}
+
+/* ERPs: logos oficiais, em cinza; a cor aparece ao passar o mouse */
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:44px}
+.logos .lg{flex:0 1 230px}
+.lg{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:150px;padding:22px;border-radius:var(--r);background:var(--w);border:1px solid var(--line);transition:border-color .3s,transform .3s,box-shadow .3s}
+.lg img{max-height:44px;max-width:72%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.62;transition:filter .35s,opacity .35s}
+.lg img.esc{filter:brightness(0);opacity:.55}
+.lg figcaption{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:center}
+.lg:hover{border-color:transparent;transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(11,15,18,.35)}
+.lg:hover img{filter:none;opacity:1}
+.lg:hover img.esc{filter:brightness(0);opacity:.9}
+.erp{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.chips span{padding:12px 20px;border-radius:999px;background:var(--w);border:1px solid var(--line);font:500 15px var(--body);color:#2b3237;transition:border-color .25s,transform .25s}
+.chips span:hover{border-color:var(--k);transform:translateY(-2px)}
+.destaque{position:relative;overflow:hidden;margin-top:56px;border-radius:28px;background:var(--k);color:var(--w);padding:clamp(34px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media (max-width:900px){.destaque{grid-template-columns:1fr}}
+.destaque .fundo{inset:-30%;opacity:.5;filter:blur(80px)}
+.destaque .fundo i{mix-blend-mode:screen}
+.destaque>*{position:relative;z-index:1}
+.destaque>.fundo{position:absolute;z-index:0}
+.destaque .k{color:#9aa2a7}
+.destaque h2{font-size:clamp(30px,4vw,48px)}
+.destaque .lede{color:#c3cacd}
+.destaque .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mods div{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);font-size:15px}
+.mods div b{display:block;font-weight:500}
+.mods div span{color:#9aa2a7;font-size:13.5px}
+.fluxo{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#9aa2a7;margin-top:6px}
+.fluxo i{flex:1;min-width:16px;height:1px;background:linear-gradient(90deg,var(--tl),var(--fl),var(--cl));opacity:.7}
+
+/* incentivos */
+.inc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px}
+@media (max-width:900px){.inc{grid-template-columns:1fr}}
+.inc article{padding:30px 28px;border-radius:var(--r);border:1px solid var(--line);border-top:3px solid var(--cc)}
+.inc .tag{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.inc h3{font-size:26px;margin:10px 0 10px}
+.inc p{color:var(--mute);font-size:15.5px}
+
+/* como trabalhamos */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;counter-reset:p}
+@media (max-width:900px){.passos{grid-template-columns:1fr 1fr;gap:28px 0}}
+@media (max-width:520px){.passos{grid-template-columns:1fr}}
+.passo{padding:0 24px 0 0;position:relative}
+.passo::before{counter-increment:p;content:"0" counter(p);display:block;font:300 44px/1 var(--head);color:#c6cdd1;margin-bottom:16px}
+.passo::after{content:"";position:absolute;left:64px;right:24px;top:22px;height:1px;background:var(--line)}
+.passo:last-child::after{display:none}
+.passo p{color:var(--mute);font-size:15.5px;margin-top:8px}
+
+/* consultas */
+.cons{background:var(--bg)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+@media (max-width:1000px){.cg{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cg{grid-template-columns:1fr}}
+.box{background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.box h3{font-size:18px}
+.box ul{list-style:none;margin:14px 0 0;padding:0}
+.box li a{display:block;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px;font-weight:500}
+.box li a span{display:block;font-weight:300;color:var(--mute);font-size:13.5px}
+.box li a:hover{color:var(--f)}
+details.uf{grid-column:1/-1;background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:0 24px}
+details.uf summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font:600 18px var(--head)}
+details.uf summary::after{content:"+";font:300 26px var(--body);transition:transform .25s}
+details.uf[open] summary::after{transform:rotate(45deg)}
+.uf-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:16px}
+.uf-f input{flex:1 1 220px;height:44px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font:400 15px var(--body)}
+.uf-f button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--w);font:400 14px var(--body);cursor:pointer}
+.uf-f button[aria-pressed=true]{background:var(--k);color:var(--w);border-color:var(--k)}
+.ufl{list-style:none;margin:0;padding:0 0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px}
+.ufl li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.ufl .sig{font:500 13px var(--mono);color:var(--f);width:26px;padding-top:2px}
+.ufl b{font-weight:500;display:block}
+.ufl a{display:inline-block;margin-right:12px;color:var(--f);font-size:14px}
+.ufl small{display:block;color:var(--mute);font-size:13px}
+.aviso{color:var(--soft);font-size:13px;margin-top:18px}
+
+/* contato */
+.contato .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+@media (max-width:860px){.contato .in{grid-template-columns:1fr}}
+.contato .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.canais{list-style:none;margin:0;padding:0}
+.canais a{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .25s}
+.canais a:hover{padding-left:8px}
+.canais .rt{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding-top:3px;flex:none}
+.canais .v{text-align:right;font-size:15.5px}
+
+
+/* chat: suporte ao cliente ou novo interessado */
+.fab{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:999px;border:0;background:var(--k);color:var(--w);font:500 15px var(--body);cursor:pointer;box-shadow:0 16px 36px -14px rgba(11,15,18,.55);transition:transform .25s}
+.fab:hover{transform:translateY(-2px)}
+.fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fab .pt{width:8px;height:8px;border-radius:50%;background:var(--cl);box-shadow:0 0 0 0 rgba(76,194,122,.6);animation:pt 2.4s infinite}
+@keyframes pt{70%{box-shadow:0 0 0 9px rgba(76,194,122,0)}100%{box-shadow:0 0 0 0 rgba(76,194,122,0)}}
+.cx{position:fixed;right:22px;bottom:90px;z-index:30;width:min(380px,calc(100vw - 32px));background:var(--w);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -24px rgba(11,15,18,.4);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(10px) scale(.98);transform-origin:bottom right;transition:.25s}
+.cx.open{opacity:1;visibility:visible;transform:none}
+.cx-h{position:relative;padding:22px 22px 20px;background:var(--k);color:var(--w);overflow:hidden}
+.cx-h::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--tl),var(--fl),var(--cl))}
+.cx-h b{display:block;font:600 19px var(--head)}
+.cx-h span{color:#9aa2a7;font-size:13.5px}
+.cx-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--w);font-size:18px;cursor:pointer}
+.cx-b{padding:20px 22px 22px}
+.op{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--w);cursor:pointer;margin-bottom:10px;font:inherit;transition:border-color .2s,background .2s}
+.op:hover{border-color:var(--k);background:var(--bg)}
+.op i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}
+.op b{display:block;font-weight:500;font-size:15.5px}
+.op span{display:block;color:var(--mute);font-size:13.5px}
+.cx form{display:none}
+.cx form.on{display:block}
+.cx .vol{background:none;border:0;padding:0;margin-bottom:12px;color:var(--mute);font:400 13.5px var(--body);cursor:pointer}
+.cx label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.cx select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:400 15px var(--body);background:var(--w)}
+.cx .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.cx-err{color:#c0392b;font-size:13.5px;margin-top:10px;display:none}
+.cx-b{max-height:min(62vh,560px);overflow:auto}
+.cx-msgs{display:flex;flex-direction:column;gap:8px}
+.cm{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.cm .q{display:block;font-size:11.5px;color:var(--soft);margin-bottom:2px}
+.cm.eu{align-self:flex-end;background:var(--k);color:var(--w);border-bottom-right-radius:4px}
+.cm.eu .q{color:#9aa2a7}
+.cm.ele{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.cn{align-self:center;text-align:center;font-size:12.5px;color:var(--mute);padding:4px 10px}
+.cx-bar{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.cx-bar textarea{flex:1;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:400 15px var(--body);resize:none;max-height:120px}
+.cx-bar button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--k);color:var(--w);cursor:pointer}
+.cx-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.fab.nova::after{content:"";position:absolute;top:8px;right:10px;width:10px;height:10px;border-radius:50%;background:#e74c3c}
+.fab{position:fixed}
+.cx input,.cx textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:400 15px var(--body);resize:vertical}
+.cx textarea{min-height:84px}
+.cx input.erro,.cx textarea.erro{border-color:#c0392b}
+.cx .btn{width:100%;justify-content:center;margin-top:14px}
+.cx .nota{font-size:12px;color:var(--soft);margin-top:10px}
+@media (prefers-reduced-motion:reduce){.fab .pt{animation:none}}
+
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:13.5px;color:var(--mute)}
+footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer img{height:32px;width:auto}
+
+/* entrada suave ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fundo i,.rolar::after{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
 </head>
 <body>
 
-<header>
-  <div class="util">
-    <div class="in">
-      <span class="seg mono"><a href="#industria" style="text-decoration:none">Indústria</a> · <a href="#transporte" style="text-decoration:none">Transporte</a></span>
-      <nav aria-label="Acessos rápidos">
-        <a href="#consultas"><i style="background:var(--tl)"></i>Consultas úteis</a>
-        <a href="https://app.gestta.com.br" rel="noopener"><i style="background:var(--fl)"></i>Gestta · área do cliente</a>
-        <a href="https://www.dominioweb.com.br/" rel="noopener"><i style="background:#fff"></i>Domínio Web</a>
-        <a href="https://stratum.app.br/login" rel="noopener"><i style="background:var(--cl)"></i>Stratum · entrar</a>
-      </nav>
-    </div>
-  </div>
+<header id="topo">
   <div class="in bar">
-    <a class="logo" href="#inicio" aria-label="LIN, início"><img src="assets/lin-logo-branco.png" width="618" height="160" alt="LIN · Tributos, Finanças, Contabilidade"></a>
-    <nav aria-label="Principal">
-      <a class="hide-m" href="#especialidade">Especialidade</a>
-      <a class="hide-m" href="#incentivos">Incentivos fiscais</a>
-      <a class="hide-m" href="#areas">Áreas</a>
-      <a href="reforma.html">Reforma Tributária</a>
-      <a href="legislacao.html">Legislação</a>
-      <a class="hide-m" href="#consultas">Consultas</a>
-      <a class="hide-m" href="#contato">Contato</a>
-      <a class="btn btn-o btn-sm" href="https://painel.lincontabilidade.com.br/#painel_cliente" rel="noopener">Meu painel</a>
-      <a class="btn btn-w" href="https://stratum.app.br/login" rel="noopener">Entrar no Stratum</a>
+    <a class="logo" href="#inicio" aria-label="LIN, início"><img src="assets/lin-logo-escuro.png" width="618" height="160" alt="LIN · Tributos, Finanças, Contabilidade"></a>
+    <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#areas">Atuação</a>
+      <a href="#especialidade">Segmentos</a>
+      <a href="#escritorios">Para contadores</a>
+      <a href="#erp">Sistemas</a>
+      <div class="dd">
+        <button type="button" aria-expanded="false">Conteúdo<span aria-hidden="true">▾</span></button>
+        <div class="dd-p">
+          <a href="reforma.html">Reforma Tributária<small>Calendário e o que fazer em cada fase</small></a>
+          <a href="legislacao.html">Legislação<small>Atos da Reforma, organizados por tema</small></a>
+          <a href="#incentivos">Incentivos fiscais<small>SUDENE, INVEST-ES e COMPETE-ES</small></a>
+          <a href="#consultas">Consultas úteis<small>Certidões e consultas num clique</small></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button type="button" aria-expanded="false">Acessos<span aria-hidden="true">▾</span></button>
+        <div class="dd-p">
+          <a href="https://painel.lincontabilidade.com.br/#painel_cliente" rel="noopener">Meu painel<small>Indicadores da sua empresa</small></a>
+          <a href="https://stratum.app.br/login" rel="noopener">Stratum<small>Entrar no sistema</small></a>
+          <a href="https://app.gestta.com.br" rel="noopener">Gestta<small>Área do cliente</small></a>
+          <a href="https://www.dominioweb.com.br/" rel="noopener">Domínio Web<small>Documentos e relatórios</small></a>
+        </div>
+      </div>
+      <a class="btn btn-k" href="#contato">Fale com a LIN</a>
     </nav>
   </div>
 </header>
 
 <main id="inicio">
 <section class="hero">
+  <div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="linhas" aria-hidden="true"></div>
   <div class="in">
-    <div>
-      <h1>Contabilidade especialista em <b>indústria e transporte.</b></h1>
-      <p class="lede">Transformamos o caos fiscal da fábrica e da transportadora em caixa previsível. Tributos, incentivos fiscais, finanças e contabilidade em um só sistema de controle.</p>
-      <div class="cta">
-        <a class="btn btn-w" href="#contato">Fale com a LIN</a>
-              </div>
+    <p class="k rv">Indústria · Transporte · Escritórios contábeis</p>
+    <h1 class="rv">A contabilidade <b>das contabilidades.</b></h1>
+    <p class="lede rv">Quem resolve o caso difícil. Atendemos indústrias e transportadoras e damos retaguarda técnica a outros escritórios de contabilidade.</p>
+    <div class="cta rv">
+      <a class="btn btn-k" href="#contato">Fale com um especialista</a>
+      <a class="btn btn-o" href="#areas">Conheça a LIN</a>
     </div>
-    <nav class="rota" aria-label="Escolha o seu segmento">
-      <p class="mono">Qual é a sua operação?</p>
-      <a href="#industria"><span class="mono">Indústria</span><b>Sou indústria</b><span>Custo, créditos de insumos e margem por produto.</span><i aria-hidden="true">→</i></a>
-      <a href="#transporte"><span class="mono">Transporte</span><b>Sou transportadora</b><span>CT-e, ICMS do frete e resultado por viagem.</span><i aria-hidden="true">→</i></a>
+    <nav class="seg rv" aria-label="Escolha o seu segmento">
+      <a href="#industria"><i style="background:var(--tl)"></i><b>Sou indústria</b></a>
+      <a href="#transporte"><i style="background:var(--fl)"></i><b>Sou transportadora</b></a>
+      <a href="#escritorios"><i style="background:var(--cl)"></i><b>Sou escritório contábil</b></a>
     </nav>
   </div>
-  <div class="tri" aria-hidden="true"><i></i><i></i><i></i></div>
+  <span class="rolar" aria-hidden="true"></span>
 </section>
 
-<section class="num">
+<section id="areas">
   <div class="in">
-    <p class="v"><span>R$</span> 3 bi</p>
-    <div>
-      <p class="mono" style="color:var(--mute)">Faturamento anual dos clientes</p>
-      <p class="t">Gerido pela ótica tributária, econômica e financeira, todos os anos.</p>
-    </div>
-    <p class="sel"><b>Clientes selecionados.</b> Cada empresa passa por uma entrevista de perfil para ver se tem condições de evoluir com as nossas soluções.</p>
-  </div>
-</section>
-
-<section class="band" id="especialidade">
-  <div class="in">
-    <p class="kicker mono">Nossa especialidade</p>
-    <h2>Fábrica e frota têm regras próprias. A gente fala essa língua.</h2>
-    <p class="sec-lede">Atendemos indústrias e transportadoras fortes, médias e sustentáveis. Conhecemos o chão de fábrica, a estrada e o fisco de cada um.</p>
-    <div class="esp">
-      <article id="industria">
-        <span class="mono" style="color:var(--mute)">Indústria</span>
-        <p class="big">A margem de cada produto, medida.</p>
-        <p>Custo real, crédito de cada insumo e estoque que bate com o fiscal.</p>
-        <ul>
-          <li><b>Custo de produção</b><span>Ficha técnica, perdas e margem por produto.</span></li>
-          <li><b>Créditos de insumos</b><span>ICMS, IPI, PIS e Cofins aproveitados.</span></li>
-          <li><b>Industrialização por encomenda</b><span>Remessa, retorno e tributação certas.</span></li>
-          <li><b>Estoque e Bloco K</b><span>Produção e consumo informados sem divergência.</span></li>
-        </ul>
+    <p class="k rv">Áreas de atuação</p>
+    <h2 class="rv">Tudo o que a empresa precisa, <b>num só lugar.</b></h2>
+    <div class="cards">
+      <article class="card rv" style="--cc:var(--c)">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Contabilidade</h3>
+        <p>Fechamento no prazo e o lucro de verdade, mês a mês.</p>
       </article>
-      <article id="transporte">
-        <span class="mono" style="color:var(--mute)">Transporte</span>
-        <p class="big">O resultado de cada viagem, à vista.</p>
-        <p>Frete bem tributado, frota com custo conhecido e terceiros em dia.</p>
-        <ul>
-          <li><b>CT-e e MDF-e</b><span>Emissão conferida contra a operação real.</span></li>
-          <li><b>ICMS do frete</b><span>Alíquota, crédito presumido e substituição tributária.</span></li>
-          <li><b>Custo da frota</b><span>Combustível, manutenção e custo por veículo.</span></li>
-          <li><b>Motoristas e agregados</b><span>Folha, TAC e retenções sem passivo.</span></li>
-        </ul>
+      <article class="card rv" style="--cc:var(--tl)">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 14l6-6M9.5 8.5h.01M14.5 13.5h.01M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/></svg></div>
+        <h3>Tributos</h3>
+        <p>Imposto certo, créditos aproveitados e risco medido.</p>
+      </article>
+      <article class="card rv" style="--cc:var(--fl)">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+        <h3>Finanças</h3>
+        <p>Fluxo de caixa, conciliação e indicadores sem surpresa.</p>
+      </article>
+      <article class="card rv" style="--cc:var(--c)">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a3 3 0 100-6 3 3 0 000 6zM22 20v-2a4 4 0 00-3-3.9M16 4.1a3 3 0 010 5.8"/></svg></div>
+        <h3>Departamento pessoal</h3>
+        <p>Folha, admissões e eSocial em dia, sem passivo.</p>
+      </article>
+      <article class="card rv" style="--cc:var(--tl)">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.3L17.5 20 12 16.6 6.5 20 8 13.3 3 9l6.4-.7z"/></svg></div>
+        <h3>Incentivos fiscais</h3>
+        <p>Enquadramento, contrato e contrapartidas sob controle.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band inc" id="incentivos">
+<section class="nums" id="numeros">
+  <div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="in">
-    <p class="kicker mono">Incentivos fiscais</p>
-    <h2>O incentivo certo paga uma parte da sua expansão.</h2>
-    <p class="sec-lede">Somos especialistas em incentivos fiscais federais, estaduais e municipais. Fazemos o enquadramento, o pedido e o contrato, e controlamos as contrapartidas para o benefício não se perder na fiscalização.</p>
-    <div class="incg">
-      <article style="--c1:var(--tl)">
-        <span class="mono">Federal · IRPJ</span>
-        <h3>SUDENE</h3>
-        <p>Redução de 75% do IRPJ sobre o lucro da exploração para empreendimentos na área da SUDENE, que inclui o norte do Espírito Santo.</p>
-      </article>
-      <article style="--c1:var(--fl)">
-        <span class="mono">Estadual · ICMS · ES</span>
-        <h3>INVEST&#8209;ES</h3>
-        <p>Diferimento e redução do ICMS na compra e importação de máquinas, equipamentos e insumos para implantar ou ampliar a operação.</p>
-      </article>
-      <article style="--c1:var(--cl)">
-        <span class="mono">Estadual · ICMS · ES</span>
-        <h3>COMPETE&#8209;ES</h3>
-        <p>Crédito presumido e carga de ICMS reduzida para os setores atendidos, por contrato de competitividade com o Estado.</p>
-      </article>
-    </div>
-    <ul class="niv">
-      <li><b>Federais</b><span>SUDENE, reinvestimento, depreciação acelerada e regimes especiais.</span></li>
-      <li><b>Estaduais</b><span>INVEST-ES, COMPETE-ES e programas de outros estados onde a empresa opera.</span></li>
-      <li><b>Municipais</b><span>Redução de ISS, IPTU e taxas em programas de atração de investimento.</span></li>
-    </ul>
+    <p class="k rv">Por que a LIN</p>
+    <h2 class="rv">Números que falam <b>por nós.</b></h2>
+    <div class="ng" id="ng"></div>
   </div>
 </section>
 
-<section class="band" id="areas">
+<section id="especialidade">
   <div class="in">
-    <p class="kicker mono">Três áreas, um sistema</p>
-    <h2>Tudo o que a fábrica e a frota precisam, num só lugar.</h2>
-    <p class="sec-lede">Cada área tem a sua cor e o seu dono, e todas conversam entre si.</p>
-    <div class="areas">
-      <article class="area">
-        <span class="tag mono" style="background:var(--t)">Tributos</span>
-        <h3>Pagar o tributo certo e liberar caixa.</h3>
-        <p>Apuração, obrigações e planejamento, com o risco medido antes de virar autuação.</p>
+    <p class="k rv">Segmentos</p>
+    <h2 class="rv">Fábrica e frota têm regras próprias. <b>A gente fala essa língua.</b></h2>
+    <div class="segs">
+      <article class="sg rv" id="industria">
+        <p class="k">Indústria</p>
+        <h3>A margem de cada produto, <b>medida.</b></h3>
         <ul>
-          <li><b>Planejamento tributário</b><span>Escolher o regime e o caminho que custam menos.</span></li>
-          <li><b>Revisão de créditos</b><span>Recuperar o que a fábrica pagou a mais.</span></li>
-          <li><a href="reforma.html" style="text-decoration:none"><b>Reforma Tributária ↗</b><span>Preparar cadastro, preço e sistema para IBS e CBS.</span></a></li>
+          <li>Custo de produção<span>ficha técnica e perdas</span></li>
+          <li>Créditos de insumos<span>ICMS, IPI, PIS e Cofins</span></li>
+          <li>Industrialização por encomenda<span>remessa e retorno</span></li>
+          <li>Estoque e Bloco K<span>sem divergência</span></li>
         </ul>
       </article>
-      <article class="area">
-        <span class="tag mono" style="background:var(--f)">Finanças</span>
-        <h3>Fluxo de caixa sem surpresa no fim do mês.</h3>
-        <p>Rotina financeira organizada e números que o dono entende e usa para decidir.</p>
+      <article class="sg rv" id="transporte">
+        <p class="k">Transporte</p>
+        <h3>O resultado de cada viagem, <b>à vista.</b></h3>
         <ul>
-          <li><b>Fluxo de caixa</b><span>Entradas e saídas planejadas, semana a semana.</span></li>
-          <li><b>Conciliação</b><span>Saber para onde cada real foi.</span></li>
-          <li><b>Indicadores</b><span>Margem, custo e resultado em um só painel.</span></li>
-        </ul>
-      </article>
-      <article class="area">
-        <span class="tag mono" style="background:var(--c)">Contabilidade</span>
-        <h3>O lucro que a fábrica teve de verdade.</h3>
-        <p>Contabilidade fechada no prazo, que mostra onde a empresa ganha e onde perde.</p>
-        <ul>
-          <li><b>Contabilidade e fechamento</b><span>Balanço confiável, mês a mês.</span></li>
-          <li><b>Controles internos</b><span>Estancar perdas antes que virem prejuízo.</span></li>
-          <li><b>Departamento pessoal</b><span>Folha, admissões e eSocial em dia.</span></li>
+          <li>CT-e e MDF-e<span>conferidos com a operação</span></li>
+          <li>ICMS do frete<span>alíquota e crédito presumido</span></li>
+          <li>Custo da frota<span>por veículo e por viagem</span></li>
+          <li>Motoristas e agregados<span>folha, TAC e retenções</span></li>
         </ul>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band" id="como">
+<section class="esc" id="escritorios">
+  <div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="in">
-    <p class="kicker mono">Como trabalhamos</p>
-    <h2>Alinhado, medido e sem ruído, como um bom processo.</h2>
-    <div class="steps">
-      <div class="step"><span class="mono">Passo 1</span><h3>Entrevista de perfil</h3><p>Conhecemos a empresa e os sócios para ver se há condições de evoluir juntos. Não atendemos todo mundo.</p></div>
-      <div class="step"><span class="mono">Passo 2</span><h3>Diagnóstico</h3><p>Levantamos tributos, caixa e contabilidade como estão hoje, com os riscos e as perdas à vista.</p></div>
-      <div class="step"><span class="mono">Passo 3</span><h3>Organização</h3><p>Corrigimos o que está errado e montamos a rotina das três áreas em um só calendário.</p></div>
-      <div class="step"><span class="mono">Passo 4</span><h3>Controle contínuo</h3><p>Fechamento, apurações e indicadores todo mês, com o dono acompanhando os números.</p></div>
+    <p class="k rv">Para escritórios de contabilidade</p>
+    <h2 class="rv">Quando o caso aperta, <b>o contador liga para a LIN.</b></h2>
+    <p class="lede rv">Somos a retaguarda técnica de outros escritórios. Você mantém o seu cliente; a gente entra com a especialidade.</p>
+    <div class="eg">
+      <div class="rv"><b>Parecer técnico</b><span>Tributação de indústria, frete e operações complexas, por escrito.</span></div>
+      <div class="rv"><b>Revisão fiscal</b><span>SPED, créditos e apurações conferidos antes da entrega.</span></div>
+      <div class="rv"><b>Incentivos fiscais</b><span>SUDENE, INVEST-ES e COMPETE-ES para os clientes do escritório.</span></div>
+      <div class="rv"><b>Reforma Tributária</b><span>Treinamento da equipe e parametrização de IBS e CBS.</span></div>
+      <div class="rv"><b>Recuperação de créditos</b><span>Levantamento e compensação do que foi pago a mais.</span></div>
+      <div class="rv"><b>Sistemas</b><span>Configuração fiscal e contábil do ERP do cliente.</span></div>
     </div>
-    <div class="stratum">
-      <div><strong>Stratum</strong><p>A plataforma onde a LIN e o cliente acompanham os números da empresa.</p></div>
-      <a class="btn btn-k" href="https://stratum.app.br/login" rel="noopener">Entrar no Stratum</a>
-    </div>
+    <p class="sela rv"><b>Seu cliente continua seu.</b> Atuamos em parceria, sem concorrer com o escritório.</p>
+    <div class="cta rv" style="margin-top:28px"><a class="btn btn-w" href="#contato">Quero ser parceiro</a></div>
   </div>
 </section>
 
-
-<section class="band consultas" id="consultas">
+<section class="erp" id="erp">
   <div class="in">
-    <p class="kicker mono">Consultas úteis</p>
-    <h2>As certidões e consultas do dia a dia, num clique.</h2>
-    <p class="sec-lede">Links diretos para os sites oficiais. Cada órgão pode pedir CNPJ, captcha ou login gov.br.</p>
-    <div class="cg">
-      <div class="box">
-        <h3>Federal</h3><p>Receita Federal e PGFN</p>
-        <ul class="lk">
-          <li><a href="https://servicos.receitafederal.gov.br/servico/certidoes/" rel="noopener"><b>Certidão negativa federal</b><span>Tributos federais e dívida ativa da União</span></a></li>
-          <li><a href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp" rel="noopener"><b>Consulta CNPJ</b><span>Comprovante de inscrição e situação cadastral</span></a></li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Trabalhista</h3><p>Caixa e Tribunal Superior do Trabalho</p>
-        <ul class="lk">
-          <li><a href="https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf" rel="noopener"><b>Certidão do FGTS (CRF)</b><span>Regularidade do empregador com o FGTS</span></a></li>
-          <li><a href="https://cndt-certidao.tst.jus.br/" rel="noopener"><b>CNDT</b><span>Certidão negativa de débitos trabalhistas (TST)</span></a></li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Estadual e Junta</h3><p>Sintegra e Junta Comercial do ES</p>
-        <ul class="lk">
-          <li><a href="http://www.sintegra.gov.br/" rel="noopener"><b>Consulta Sintegra</b><span>Inscrição estadual, escolha o estado</span></a></li>
-          <li><a href="https://www.simplifica.es.gov.br/certidao-online/" rel="noopener"><b>Certidão simplificada (ES)</b><span>JUCEES pelo Simplifica-ES, com login gov.br</span></a></li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>Judicial e cadastros</h3><p>Tribunais, TCU e cartórios</p>
-        <ul class="lk">
-          <li><a href="https://sistemas.tjes.jus.br/certidao-negativa/index?tela=emitir" rel="noopener"><b>Falência e recuperação judicial (ES)</b><span>TJES: natureza "Recuperação Judicial" ou "Cível"</span></a></li>
-          <li><a href="https://certidoes.trf2.jus.br/certidoes/" rel="noopener"><b>Justiça Federal (ES e RJ)</b><span>Certidão de distribuição do TRF2</span></a></li>
-          <li><a href="https://certidoes-apf.apps.tcu.gov.br/" rel="noopener"><b>Consulta consolidada TCU</b><span>TCU, CNJ, CEIS e CNEP numa só certidão</span></a></li>
-          <li><a href="https://www.pesquisaprotesto.com.br/" rel="noopener"><b>Protestos</b><span>Consulta nacional de protestos (CENPROT)</span></a></li>
-        </ul>
-      </div>
-      <div class="box uf">
-        <div class="uf-top">
-          <div>
-            <h3>Certidão negativa estadual</h3><p style="color:var(--mute);font-size:15px">Os 27 estados. Filtre pela sigla ou pelo nome.</p>
-          </div>
-          <div>
-            <label for="ufBusca">Filtrar estado</label>
-            <input id="ufBusca" type="search" placeholder="Ex.: ES, Minas, Bahia" autocomplete="off">
-          </div>
+    <p class="k rv">Sistemas</p>
+    <h2 class="rv">Especialistas nos <b>principais ERPs</b> do mercado.</h2>
+    <p class="lede rv">Trabalhamos dentro do sistema que a sua empresa já usa, com o fiscal e o contábil conferidos na origem.</p>
+    <div class="logos">
+      <figure class="lg rv"><img src="assets/erp/totvs-escuro.svg" alt="TOTVS" loading="lazy" class=""><figcaption>Protheus · Winthor · Datasul</figcaption></figure>
+      <figure class="lg rv"><img src="assets/erp/sap.svg" alt="SAP" loading="lazy" class=""><figcaption>Business One · S/4HANA</figcaption></figure>
+      <figure class="lg rv"><img src="assets/erp/senior-escuro.svg" alt="Senior" loading="lazy" class=""><figcaption>Senior · UAU</figcaption></figure>
+      <figure class="lg rv"><img src="assets/erp/sankhya.svg" alt="Sankhya" loading="lazy" class=""><figcaption>Sankhya Om</figcaption></figure>
+      <figure class="lg rv"><img src="assets/erp/viasoft.svg" alt="Viasoft" loading="lazy" class=""><figcaption>Agro · Construshow</figcaption></figure>
+      <figure class="lg rv"><img src="assets/erp/bsoft.svg" alt="Bsoft" loading="lazy" class=""><figcaption>TMS · transporte</figcaption></figure>
+      <figure class="lg rv"><img src="assets/erp/siagri-escuro.png" alt="Siagri" loading="lazy" class=""><figcaption>Agronegócio</figcaption></figure>
+      <figure class="lg rv"><img src="assets/erp/omie.png" alt="Omie" loading="lazy" class=""><figcaption>ERP em nuvem</figcaption></figure>
+      <figure class="lg rv"><img src="assets/erp/dominio-nome.svg" alt="Domínio" loading="lazy" class=""><figcaption>Thomson Reuters</figcaption></figure>
+    </div>
+
+    <div class="destaque rv">
+      <div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div>
+        <p class="k">Em destaque</p>
+        <h2>Stratum, o ERP <b>de ponta a ponta.</b></h2>
+        <p class="lede">Da nota fiscal ao balanço sem redigitar nada. A nota emitida já vira título, lançamento e apuração, e a Reforma Tributária já está dentro.</p>
+        <div class="cta">
+          <a class="btn btn-w" href="#contato">Quero conhecer</a>
+          <a class="btn btn-g" href="https://stratum.app.br/login" rel="noopener">Entrar</a>
         </div>
-        <div class="chips" id="ufChips" role="group" aria-label="Filtrar por região" style="margin-top:16px"></div>
-        <ul class="ufl" id="ufLista"></ul>
-        <p class="vazio" id="ufVazio" hidden>Nenhum estado encontrado.</p>
-        <p class="aviso">Endereços conferidos em dezembro de 2026. Os órgãos mudam de site sem aviso: se algum link falhar, fale com a gente.</p>
+      </div>
+      <div class="mods">
+        <div><b>Fiscal</b><span>NF-e, CT-e, NFS-e, SPED</span></div>
+        <div><b>Contábil</b><span>Lançamento automático</span></div>
+        <div><b>Financeiro</b><span>Caixa, bancos e cobrança</span></div>
+        <div><b>Pessoas</b><span>Folha, ponto e eSocial</span></div>
+        <div><b>Produção</b><span>Custo, estoque e Bloco K</span></div>
+        <div><b>Transporte</b><span>Frota, CT-e e MDF-e</span></div>
+        <p class="fluxo">Nota <i></i> Estoque <i></i> Financeiro <i></i> Contábil <i></i> Fiscal</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band contato" id="contato">
+<section id="incentivos">
+  <div class="in">
+    <p class="k rv">Incentivos fiscais</p>
+    <h2 class="rv">O incentivo certo paga <b>parte da sua expansão.</b></h2>
+    <p class="lede rv">Do enquadramento ao contrato, com as contrapartidas controladas para o benefício não se perder na fiscalização.</p>
+    <div class="inc">
+      <article class="rv" style="--cc:var(--tl)"><span class="tag">Federal · IRPJ</span><h3>SUDENE</h3><p>Redução de 75% do IRPJ para empreendimentos na área da SUDENE, que inclui o norte do Espírito Santo.</p></article>
+      <article class="rv" style="--cc:var(--fl)"><span class="tag">Estadual · ICMS · ES</span><h3>INVEST&#8209;ES</h3><p>Diferimento e redução do ICMS em máquinas, equipamentos e insumos para implantar ou ampliar.</p></article>
+      <article class="rv" style="--cc:var(--cl)"><span class="tag">Estadual · ICMS · ES</span><h3>COMPETE&#8209;ES</h3><p>Crédito presumido e carga de ICMS reduzida por contrato de competitividade com o Estado.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="como" style="padding-top:0">
+  <div class="in">
+    <p class="k rv">Como trabalhamos</p>
+    <h2 class="rv">Alinhado, medido e <b>sem ruído.</b></h2>
+    <div class="passos">
+      <div class="passo rv"><h3>Entrevista de perfil</h3><p>Vemos se há condições de evoluir juntos.</p></div>
+      <div class="passo rv"><h3>Diagnóstico</h3><p>Riscos e perdas à vista, como estão hoje.</p></div>
+      <div class="passo rv"><h3>Organização</h3><p>Corrigimos e montamos a rotina das áreas.</p></div>
+      <div class="passo rv"><h3>Controle contínuo</h3><p>Fechamento e indicadores todo mês.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cons" id="consultas">
+  <div class="in">
+    <p class="k rv">Consultas úteis</p>
+    <h2 class="rv">Certidões e consultas <b>num clique.</b></h2>
+    <div class="cg">
+      <div class="box rv"><h3>Federal</h3><ul>
+        <li><a href="https://servicos.receitafederal.gov.br/servico/certidoes/" rel="noopener">Certidão negativa federal<span>Receita Federal e PGFN</span></a></li>
+        <li><a href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp" rel="noopener">Consulta CNPJ<span>Comprovante de inscrição</span></a></li>
+      </ul></div>
+      <div class="box rv"><h3>Trabalhista</h3><ul>
+        <li><a href="https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf" rel="noopener">Certidão do FGTS<span>Caixa (CRF)</span></a></li>
+        <li><a href="https://cndt-certidao.tst.jus.br/" rel="noopener">CNDT<span>Débitos trabalhistas (TST)</span></a></li>
+      </ul></div>
+      <div class="box rv"><h3>Estadual e Junta</h3><ul>
+        <li><a href="http://www.sintegra.gov.br/" rel="noopener">Sintegra<span>Inscrição estadual</span></a></li>
+        <li><a href="https://www.simplifica.es.gov.br/certidao-online/" rel="noopener">Certidão simplificada<span>JUCEES, com gov.br</span></a></li>
+      </ul></div>
+      <div class="box rv"><h3>Judicial</h3><ul>
+        <li><a href="https://sistemas.tjes.jus.br/certidao-negativa/index?tela=emitir" rel="noopener">Falência e recuperação<span>TJES</span></a></li>
+        <li><a href="https://certidoes.trf2.jus.br/certidoes/" rel="noopener">Justiça Federal<span>TRF2 (ES e RJ)</span></a></li>
+        <li><a href="https://certidoes-apf.apps.tcu.gov.br/" rel="noopener">Consulta consolidada<span>TCU, CNJ, CEIS e CNEP</span></a></li>
+        <li><a href="https://www.pesquisaprotesto.com.br/" rel="noopener">Protestos<span>CENPROT</span></a></li>
+      </ul></div>
+      <details class="uf rv">
+        <summary>Certidão negativa estadual · 27 estados</summary>
+        <div class="uf-f">
+          <input id="ufBusca" type="search" placeholder="Filtrar: ES, Minas, Bahia…" autocomplete="off" aria-label="Filtrar estado">
+          <span id="ufChips" role="group" aria-label="Região" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+        </div>
+        <ul class="ufl" id="ufLista"></ul>
+        <p class="aviso" id="ufVazio" hidden>Nenhum estado encontrado.</p>
+        <p class="aviso" style="padding-bottom:20px">Endereços conferidos em dezembro de 2026. Se algum link falhar, fale com a gente.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
   <div class="in">
     <div>
-      <p class="kicker mono">Contato</p>
-      <h2>Vamos colocar a sua operação sob controle.</h2>
-      <p class="sec-lede">Conte como está o fiscal, o caixa e a contabilidade hoje. O primeiro passo é a entrevista de perfil.</p>
-      <div class="cta" id="cta-contato"></div>
+      <p class="k rv">Contato</p>
+      <h2 class="rv">Vamos colocar a sua operação <b>sob controle.</b></h2>
+      <p class="lede rv">O primeiro passo é uma conversa sobre o fiscal, o caixa e a contabilidade de hoje.</p>
+      <div class="cta rv" id="cta-contato"></div>
     </div>
-    <ul class="ch" id="canais"></ul>
+    <ul class="canais rv" id="canais"></ul>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="in">
-    <img src="assets/lin-logo-branco.png" width="618" height="160" alt="LIN · Tributos, Finanças, Contabilidade">
-    <p id="rodape" style="margin:0;line-height:1.6;text-align:right">© 2026 LIN</p>
+    <img src="assets/lin-logo-escuro.png" width="618" height="160" alt="LIN · Tributos, Finanças, Contabilidade">
+    <p id="rodape">© 2026 LIN</p>
   </div>
 </footer>
 
-<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatP">
+<button class="fab" id="fab" aria-expanded="false" aria-controls="cx">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12.2a7.6 7.6 0 01-11 6.8l-4.6 1.4 1.4-4.6a7.6 7.6 0 1114.2-3.6z"/></svg>
-  <span class="l">Fale com a LIN</span>
+  Fale com a LIN <span class="pt" aria-hidden="true"></span>
 </button>
-<aside class="chat-p" id="chatP" role="dialog" aria-label="Fale com a LIN">
-  <div class="chat-h"><b id="chatTit">Fale com a LIN</b><span id="chatSub">Respondemos em horário comercial</span></div>
-  <div class="chat-s" id="chatS">
-    <form id="chatGate" novalidate>
-      <p>Para falar com um especialista, precisamos saber quem é você. Leva 20 segundos.</p>
-      <div class="cf"><label for="cfNome">Nome</label><input id="cfNome" autocomplete="name" placeholder="Seu nome completo"><div class="e">Informe seu nome.</div></div>
-      <div class="cf"><label for="cfEmail">E-mail</label><input id="cfEmail" type="email" autocomplete="email" placeholder="voce@empresa.com.br"><div class="e">E-mail inválido.</div></div>
-      <div class="cf"><label for="cfCnpj">CNPJ</label><input id="cfCnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"><div class="e">CNPJ inválido.</div></div>
-      <div class="cf"><label for="cfTel">Telefone</label><input id="cfTel" type="tel" autocomplete="tel" maxlength="15" placeholder="(00) 00000-0000"><div class="e">Telefone inválido.</div></div>
-      <input class="hp" id="cfSite" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-k" type="submit" id="cfBtn">Iniciar conversa</button>
-      <p class="lgpd">Ao continuar, você concorda que a LIN use estes dados para entrar em contato. Nada é compartilhado com terceiros.</p>
+<aside class="cx" id="cx" role="dialog" aria-label="Fale com a LIN">
+  <div class="cx-h"><b id="cxTit">Fale com a LIN</b><span id="cxSub">Respondemos em horário comercial</span><button class="cx-x" id="cxX" aria-label="Fechar">×</button></div>
+  <div class="cx-b" id="cxB">
+    <div id="cxOps">
+      <button class="op" data-t="suporte"><i style="background:var(--fl)"></i><div><b>Já sou cliente</b><span>Suporte, dúvidas e pedidos do dia a dia</span></div></button>
+      <button class="op" data-t="novo"><i style="background:var(--tl)"></i><div><b>Quero conhecer a LIN</b><span>Empresa ou escritório interessado em trabalhar com a gente</span></div></button>
+    </div>
+    <form id="cxF" novalidate>
+      <button type="button" class="vol" id="cxVol">← voltar</button>
+      <div id="cxAssW"><label for="cxAss">Assunto</label><select id="cxAss"></select></div>
+      <label for="cxNome">Seu nome</label><input id="cxNome" autocomplete="name">
+      <label for="cxEmail">E-mail</label><input id="cxEmail" type="email" autocomplete="email">
+      <label for="cxTel">Telefone</label><input id="cxTel" type="tel" autocomplete="tel" maxlength="15" placeholder="(00) 00000-0000">
+      <label for="cxCnpj">CNPJ da empresa</label><input id="cxCnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00">
+      <label for="cxEmp">Empresa ou escritório</label><input id="cxEmp" autocomplete="organization">
+      <label for="cxMsg" id="cxMsgL">Como podemos ajudar?</label><textarea id="cxMsg" maxlength="2000"></textarea>
+      <input class="hp" id="cxSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="cx-err" id="cxErr" role="alert"></p>
+      <button class="btn btn-k" type="submit" id="cxBtn">Iniciar conversa</button>
+      <p class="nota">Usamos seus dados só para responder. Nada é compartilhado com terceiros.</p>
     </form>
-    <div id="chatConv" hidden><div class="cn" id="chatProt"></div><div id="chatMsgs"></div></div>
+    <div id="cxConv" hidden><div id="cxMsgs" class="cx-msgs"></div></div>
   </div>
-  <div class="chat-err" id="chatErr" role="alert"></div>
-  <div class="chat-b" id="chatBar">
-    <input type="file" id="chatArq" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.xml,.doc,.docx,.xls,.xlsx" hidden>
-    <button class="cl" id="chatClipe" aria-label="Anexar arquivo" title="Anexar PDF, imagem ou planilha (até 10 MB)"><svg viewBox="0 0 24 24"><path d="M21 11.5l-8.8 8.8a5 5 0 01-7.1-7.1l8.8-8.8a3.4 3.4 0 014.8 4.8l-8.8 8.8a1.7 1.7 0 01-2.4-2.4l8.1-8.1"/></svg></button>
-    <textarea id="chatTxt" rows="1" maxlength="2000" placeholder="Escreva sua mensagem…" aria-label="Mensagem"></textarea>
-    <button id="chatEnv" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12h13M11 6l6 6-6 6"/></svg></button>
+  <div class="cx-bar" id="cxBar" hidden>
+    <textarea id="cxTxt" rows="1" maxlength="2000" placeholder="Escreva sua mensagem…" aria-label="Mensagem"></textarea>
+    <button id="cxEnv" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12h13M11 6l6 6-6 6"/></svg></button>
   </div>
 </aside>
 
 <script>
 {
-  /* DADOS DE CONTATO: preencha aqui. Campo vazio não aparece no site. */
+  /* DADOS DE CONTATO: campo vazio não aparece no site. */
   const CONTATO = {
-    whatsapp: "5527996257630",   /* só números com DDI e DDD, ex.: 5527999999999 */
-    telefone: "",   /* como deve aparecer, ex.: (27) 3333-3333 */
-    email: "",      /* ex.: contato@lincontabilidade.com.br */
+    whatsapp: "5527996257630",
+    telefone: "",
+    email: "",
     endereco: "Rua Cerejeira, 280, Sala 814, Ed. Prima Città Business, Bloco I, Movelar, Linhares/ES, 29906-014",
-    instagram: "daviquiuqui",  /* só o usuário, sem @ */
-    linkedin: "",   /* endereço completo da página */
+    instagram: "daviquiuqui",
+    linkedin: "",
     cnpj: "20.609.209/0001-64"
   };
 
+  /* NÚMEROS DA LIN: valor vazio aparece como "a preencher". */
+  const NUMEROS = [
+    ["R$ 3 bi", "de faturamento anual dos clientes sob gestão"],
+    ["", "colaboradores na folha sob gestão"],
+    ["", "empresas atendidas"],
+    ["", "anos de mercado"]
+  ];
+
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("ng").innerHTML = NUMEROS.filter(([v]) => v || location.protocol === "file:").map(([v, t]) => {
+    const val = v ? esc(v).replace(/^(R\$|\+)\s*/, (m) => `<small>${m.trim()}</small>`) : "—";
+    return `<div class="n rv${v ? "" : " pend"}"><b>${val}</b><span>${esc(t)}</span></div>`;
+  }).join("");
+
   const fmtWa = n => n.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
   const linhas = [];
   if (CONTATO.whatsapp) linhas.push(["WhatsApp", fmtWa(CONTATO.whatsapp), "https://wa.me/" + CONTATO.whatsapp]);
@@ -325,19 +643,148 @@
   if (CONTATO.endereco) linhas.push(["Endereço", CONTATO.endereco, "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONTATO.endereco)]);
   if (CONTATO.instagram) linhas.push(["Instagram", "@" + CONTATO.instagram, "https://instagram.com/" + CONTATO.instagram]);
   if (CONTATO.linkedin) linhas.push(["LinkedIn", CONTATO.linkedin.replace(/^https?:\/\/(www\.)?/, ""), CONTATO.linkedin]);
-  linhas.push(["Plataforma", "stratum.app.br", "https://stratum.app.br/login"]);
-
   document.getElementById("canais").innerHTML = linhas.map(([k, v, h]) =>
-    `<li><a href="${esc(h)}" rel="noopener"><span class="mono">${esc(k)}</span><span class="v">${esc(v)}</span></a></li>`).join("");
-
+    `<li><a href="${esc(h)}" rel="noopener"><span class="rt">${esc(k)}</span><span class="v">${esc(v)}</span></a></li>`).join("");
   const cta = document.getElementById("cta-contato");
-  if (CONTATO.whatsapp) cta.innerHTML += `<a class="btn btn-w" href="https://wa.me/${esc(CONTATO.whatsapp)}" rel="noopener">Chamar no WhatsApp</a>`;
+  if (CONTATO.whatsapp) cta.innerHTML += `<a class="btn btn-k" href="https://wa.me/${esc(CONTATO.whatsapp)}" rel="noopener">Chamar no WhatsApp</a>`;
   if (CONTATO.email) cta.innerHTML += `<a class="btn btn-o" href="mailto:${esc(CONTATO.email)}">Enviar e-mail</a>`;
+  document.getElementById("rodape").innerHTML = `<b style="color:var(--k);font-weight:500">LIN Soluções para Empresas Ltda</b> · CNPJ ${esc(CONTATO.cnpj)} · Linhares/ES · © 2026`;
 
-  document.getElementById("rodape").innerHTML = `<b style="color:#fff;font-weight:600">LIN Soluções para Empresas Ltda</b><br>CNPJ ${esc(CONTATO.cnpj)}${CONTATO.endereco ? "<br>" + esc(CONTATO.endereco) : ""}<br>© 2026 LIN`;
+  /* Topo: translúcido ao rolar; menu no celular; "Acessos" abre e fecha. */
+  const topo = document.getElementById("topo"), hamb = document.getElementById("hamb");
+  const marcar = () => topo.classList.toggle("sc", scrollY > 10);
+  addEventListener("scroll", marcar, { passive: true }); marcar();
+  hamb.addEventListener("click", () => { const a = !topo.classList.contains("mo"); topo.classList.toggle("mo", a); hamb.setAttribute("aria-expanded", a); });
+  const fecharMenu = () => { topo.classList.remove("mo"); hamb.setAttribute("aria-expanded", false); };
+  document.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", fecharMenu));
+  const dds = [...document.querySelectorAll(".dd")];
+  const fecharDd = (salvo) => dds.forEach(d => { if (d !== salvo) { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", false); } });
+  dds.forEach(d => { const b = d.querySelector("button");
+    b.addEventListener("click", e => { e.stopPropagation(); const a = !d.classList.contains("open"); fecharDd(d); d.classList.toggle("open", a); b.setAttribute("aria-expanded", a); }); });
+  document.addEventListener("click", e => { if (!e.target.closest(".dd")) fecharDd(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { fecharDd(); fecharMenu(); } });
 
-  /* ── CERTIDÃO ESTADUAL: 27 UFs ─────────────────────────────────────────
-     [sigla, nome, região, [[rótulo, url], ...], observação] */
+
+  /* ── CHAT ───────────────────────────────────────────────────────────────
+     Dois caminhos: cliente (suporte, escolhe o assunto) ou novo interessado.
+     A conversa cai na fila de Atendimento da LIN no Stratum; o atendente
+     responde por lá e a resposta aparece aqui (atualiza a cada 5 s).
+     Se o Stratum não responder, a mensagem segue pelo WhatsApp. */
+  const API = "https://davi-cont-work.lolsecure.cloud/api/site-chat", CHAVE = "lin_chat_sessao";
+  const $ = id => document.getElementById(id);
+  const fab = $("fab"), cx = $("cx"), ops = $("cxOps"), cf = $("cxF"), conv = $("cxConv"), bar = $("cxBar"), msgs = $("cxMsgs"), corpo = $("cxB"), txt = $("cxTxt"), env = $("cxEnv");
+  const ASSUNTOS_PADRAO = ["Fiscal", "Contábil", "Departamento Pessoal", "Financeiro", "Registro", "Outros"];
+  let tipo = "", sessao = null, timer = null, assin = "", vistas = 0, atendente = "";
+  try { sessao = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch {}
+  const erroCx = m => { const e = $("cxErr"); e.textContent = m || ""; e.style.display = m ? "block" : "none"; };
+  const abrirCx = a => { cx.classList.toggle("open", a); fab.setAttribute("aria-expanded", a); fab.classList.remove("nova");
+    if (a && sessao) mostrarConversa(); if (!a) parar(); };
+  fab.addEventListener("click", () => abrirCx(!cx.classList.contains("open")));
+  $("cxX").addEventListener("click", () => abrirCx(false));
+  document.querySelectorAll('a[href="#contato"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); abrirCx(true); }));
+
+  let assuntosCarregados = false;
+  async function carregarAssuntos() {
+    if (assuntosCarregados) return; assuntosCarregados = true;
+    let lista = ASSUNTOS_PADRAO;
+    try { const r = await fetch(API + "/setores"); const j = await r.json(); if (j.success && j.data?.length) lista = j.data.map(x => x.nome).filter(n => n !== "Suporte Técnico"); } catch {}
+    $("cxAss").innerHTML = lista.map(n => `<option>${esc(n)}</option>`).join("");
+  }
+  ops.addEventListener("click", e => { const b = e.target.closest(".op"); if (!b) return; tipo = b.dataset.t;
+    $("cxAssW").hidden = tipo !== "suporte"; if (tipo === "suporte") carregarAssuntos();
+    $("cxMsgL").textContent = tipo === "suporte" ? "Qual é o pedido ou a dúvida?" : "Conte um pouco da sua empresa e do que precisa";
+    ops.hidden = true; cf.classList.add("on"); $("cxNome").focus(); });
+  $("cxVol").addEventListener("click", () => { cf.classList.remove("on"); ops.hidden = false; erroCx(""); });
+
+  const cnpjOk = b => { const c = String(b || "").replace(/\D/g, "");
+    if (c.length !== 14 || /^(\d)\1{13}$/.test(c)) return false;
+    const dv = base => { let p = base.length === 12 ? 5 : 6, s = 0; for (const ch of base) { s += +ch * p; p = p === 2 ? 9 : p - 1; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+    return dv(c.slice(0, 12)) === +c[12] && dv(c.slice(0, 13)) === +c[13]; };
+  const mCnpj = v => v.replace(/\D/g, "").slice(0, 14).replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d)/, "$1-$2");
+  const mTel = v => { const d = v.replace(/\D/g, "").slice(0, 11); return d.length <= 10 ? d.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{4})(\d)/, "$1-$2") : d.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{5})(\d)/, "$1-$2"); };
+  $("cxCnpj").addEventListener("input", e => { e.target.value = mCnpj(e.target.value); e.target.classList.remove("erro"); });
+  $("cxTel").addEventListener("input", e => { e.target.value = mTel(e.target.value); e.target.classList.remove("erro"); });
+  ["cxNome", "cxEmail", "cxMsg"].forEach(id => $(id).addEventListener("input", e => e.target.classList.remove("erro")));
+
+  const pelaWhats = (d) => { if (!CONTATO.whatsapp) return false;
+    const cab = tipo === "suporte" ? `*Suporte · cliente LIN*${d.setor ? " · " + d.setor : ""}` : "*Novo contato pelo site*";
+    const t = `${cab}\nNome: ${d.nome}\nEmpresa: ${d.empresa_nome || "-"} · CNPJ ${d.cnpj}\nE-mail: ${d.email} · Tel.: ${d.telefone}\n\n${d.mensagem}`;
+    window.open("https://wa.me/" + CONTATO.whatsapp + "?text=" + encodeURIComponent(t), "_blank", "noopener"); return true; };
+
+  cf.addEventListener("submit", async e => { e.preventDefault(); erroCx("");
+    const f = { nome: $("cxNome"), email: $("cxEmail"), telefone: $("cxTel"), cnpj: $("cxCnpj"), mensagem: $("cxMsg") };
+    const ok = { nome: f.nome.value.trim().length >= 2, email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()),
+      telefone: [10, 11].includes(f.telefone.value.replace(/\D/g, "").length), cnpj: cnpjOk(f.cnpj.value), mensagem: f.mensagem.value.trim().length >= 2 };
+    Object.keys(ok).forEach(k => f[k].classList.toggle("erro", !ok[k]));
+    if (Object.values(ok).includes(false)) { erroCx("Confira os campos em vermelho."); return; }
+    const d = { site: "lin", origem: "chat", motivo: tipo, setor: tipo === "suporte" ? $("cxAss").value : "",
+      nome: f.nome.value.trim(), email: f.email.value.trim(), telefone: f.telefone.value, cnpj: f.cnpj.value,
+      empresa_nome: $("cxEmp").value.trim(), mensagem: f.mensagem.value.trim(), website: $("cxSite").value };
+    const btn = $("cxBtn"); btn.disabled = true; btn.textContent = "Abrindo…";
+    try {
+      const r = await fetch(API + "/sessao", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 400 && j.erros) { Object.keys(j.erros).forEach(k => f[k]?.classList.add("erro")); throw Object.assign(new Error(Object.values(j.erros)[0]), { validacao: true }); }
+      if (!r.ok || !j.success || !j.data?.sessao_id) throw new Error(j.message || "");
+      sessao = { sessao_id: j.data.sessao_id, token: j.data.token, numero: j.data.numero };
+      try { localStorage.setItem(CHAVE, JSON.stringify(sessao)); } catch {}
+      cf.reset(); mostrarConversa();
+    } catch (x) {
+      if (x.validacao) erroCx(x.message);
+      else if (!pelaWhats(d)) erroCx("Não foi possível abrir o atendimento agora. Tente de novo em instantes.");
+      else erroCx("O chat está indisponível agora: abrimos o WhatsApp com a sua mensagem.");
+    } finally { btn.disabled = false; btn.textContent = "Iniciar conversa"; }
+  });
+
+  function mostrarConversa() {
+    ops.hidden = true; cf.classList.remove("on"); conv.hidden = false; bar.hidden = false;
+    $("cxSub").textContent = "Protocolo #" + (sessao.numero || "—"); puxar(); ligar(); txt.focus();
+  }
+  function encerrarLocal() { try { localStorage.removeItem(CHAVE); } catch {} sessao = null; parar(); conv.hidden = true; bar.hidden = true; ops.hidden = false; assin = ""; msgs.innerHTML = "";
+    $("cxTit").textContent = "Fale com a LIN"; $("cxSub").textContent = "Respondemos em horário comercial"; }
+  function pintar(hist) {
+    const nova = JSON.stringify(hist.map(m => [m.papel, m.texto])); if (nova === assin) return; assin = nova;
+    msgs.innerHTML = `<div class="cn">Recebemos sua mensagem. Um especialista responde aqui mesmo, em horário comercial.</div>` + hist.map(m => {
+      if (m.papel === "sistema") return "";
+      const eu = m.papel === "usuario";
+      const quem = eu ? "Você" : atendente ? atendente + " · LIN" : "Equipe LIN";
+      return `<div class="cm ${eu ? "eu" : "ele"}"><span class="q">${esc(quem)}</span>${esc(m.texto || "")}</div>`;
+    }).join("");
+    corpo.scrollTop = corpo.scrollHeight;
+    if (!cx.classList.contains("open") && hist.length > vistas) fab.classList.add("nova");
+    vistas = hist.length;
+  }
+  async function puxar() {
+    if (!sessao) return;
+    try {
+      const r = await fetch(API + "/sessao/" + encodeURIComponent(sessao.sessao_id) + "?token=" + encodeURIComponent(sessao.token));
+      if (r.status === 404) { encerrarLocal(); return; }
+      const j = await r.json(); if (!j.success) return;
+      atendente = j.data.atendente_nome || atendente; if (atendente) $("cxTit").textContent = atendente;
+      pintar(j.data.historico || []);
+      if (j.data.status === "fechado") { bar.hidden = true; msgs.insertAdjacentHTML("beforeend", `<div class="cn">Atendimento encerrado. Obrigado pelo contato!</div>`); try { localStorage.removeItem(CHAVE); } catch {} parar(); }
+    } catch {}
+  }
+  const ligar = () => { parar(); timer = setInterval(puxar, 5000); };
+  const parar = () => { if (timer) { clearInterval(timer); timer = null; } };
+  async function enviar() {
+    const t = txt.value.trim(); if (!t || !sessao) return; env.disabled = true;
+    try {
+      const r = await fetch(API + "/sessao/" + encodeURIComponent(sessao.sessao_id) + "/mensagem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: sessao.token, texto: t }) });
+      const j = await r.json(); if (!r.ok || !j.success) throw new Error(j.message || "");
+      txt.value = ""; puxar();
+    } catch (x) { msgs.insertAdjacentHTML("beforeend", `<div class="cn">${esc(x.message || "Não foi possível enviar.")}</div>`); }
+    finally { env.disabled = false; txt.focus(); }
+  }
+  env.addEventListener("click", enviar);
+  txt.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); } });
+  if (sessao) { puxar(); ligar(); }
+
+  /* Entrada suave dos blocos ao rolar. */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+  document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 5) * 70 + "ms"; io ? io.observe(el) : el.classList.add("on"); });
+
+  /* Certidão estadual: 27 UFs. [sigla, nome, região, [[rótulo, url]], observação] */
   const UFS = [["AC", "Acre", "Norte", [["SEFAZ", "https://www.ac.gov.br/servico/certidao-negativa-de-debito-sefaz"], ["PGE (dívida ativa)", "https://www.ac.gov.br/servico/certidao-negativa-de-debitos-pge"]], "SEFAZ e PGE emitem em separado."], ["AL", "Alagoas", "Nordeste", [["SEFAZ", "https://contribuinte.sefaz.al.gov.br/certidao/#/"]], "Dívida ativa: certidão da PGE-AL."], ["AP", "Amapá", "Norte", [["SEFAZ", "https://www.sefaz.ap.gov.br/"]], "Certidão conjunta SEFAZ e PGE, no menu de serviços."], ["AM", "Amazonas", "Norte", [["Com inscrição estadual", "https://sistemas.sefaz.am.gov.br/GAE/mnt/dividaAtiva/certidaoNegativa/emitirCertidaoNegativaContPortal.do"], ["Sem inscrição estadual", "https://sistemas.sefaz.am.gov.br/GAE/mnt/dividaAtiva/certidaoNegativa/emitirCertidaoNegativaNaoContPortal.do"]], ""], ["BA", "Bahia", "Nordeste", [["SEFAZ", "https://servicos.sefaz.ba.gov.br/sistemas/DSCRE/Modulos/Publico/EmissaoCertidao.aspx"]], ""], ["CE", "Ceará", "Nordeste", [["SEFAZ", "https://servicos.ce.gov.br/servicos/914"]], "Pelo portal Ceará Digital."], ["DF", "Distrito Federal", "Centro-Oeste", [["Receita DF", "https://ww1.receita.fazenda.df.gov.br/cidadao/certidoes/Certidao"]], ""], ["ES", "Espírito Santo", "Sudeste", [["Agência Virtual SEFAZ", "https://app.sefaz.es.gov.br/AgenciaVirtual/"], ["Orientações", "https://sefaz.es.gov.br/orientacoes-de-certidoes"]], ""], ["GO", "Goiás", "Centro-Oeste", [["Economia e PGE", "https://www.go.gov.br/servicos-digitais/procuradoria/emitir-certidao/consulta-emissao-certidao"]], "Certidão única, pelo Portal Expresso."], ["MA", "Maranhão", "Nordeste", [["SEFAZ", "https://sistemas1.sefaz.ma.gov.br/certidoes/jsp/emissaoCertidaoNegativa/emissaoCertidaoNegativa.jsf"]], ""], ["MT", "Mato Grosso", "Centro-Oeste", [["SEFAZ e PGE", "https://www.sefaz.mt.gov.br/cnd/certidao/servlet/ServletRotdAberto?origem=60"]], "CND conjunta."], ["MS", "Mato Grosso do Sul", "Centro-Oeste", [["SEFAZ", "https://servicos.efazenda.ms.gov.br/pndfis/home/emissao"]], ""], ["MG", "Minas Gerais", "Sudeste", [["SEF (CDT)", "https://cdt.fazenda.mg.gov.br/"]], "Login gov.br prata ou ouro, ou certificado digital."], ["PA", "Pará", "Norte", [["SEFA", "https://app.sefa.pa.gov.br/emissao-certidao/"]], ""], ["PB", "Paraíba", "Nordeste", [["SEFAZ", "https://www.sefaz.pb.gov.br/servirtual/certidoes/emissao-de-certidao-de-debitos-empresa"]], ""], ["PR", "Paraná", "Sul", [["Receita Estadual", "https://cdwfazenda.paas.pr.gov.br/cdwportal/certidao/automatica"]], "Inclui dívida ativa."], ["PE", "Pernambuco", "Nordeste", [["SEFAZ", "https://efisco.sefaz.pe.gov.br/sfi_trb_gpf/PREmitirCertidaoNegativaNarrativaDebitoFiscal"]], "Login gov.br."], ["PI", "Piauí", "Nordeste", [["SEFAZ", "https://pidigital.pi.gov.br/app/catalog/financas-e-pagamentos/obter-certidao-negativa-de-debitos-do-estado-piaui"]], "Pelo portal PI Digital."], ["RJ", "Rio de Janeiro", "Sudeste", [["SEFAZ", "https://portal.fazenda.rj.gov.br/fisco-facil/emissao-de-certidao-de-regularidade-fiscal/"], ["PGE", "https://pge.rj.gov.br/divida-ativa/certidao-de-regularidade-fiscal"]], "Certidão conjunta Fazenda e PGE desde nov/2026."], ["RN", "Rio Grande do Norte", "Nordeste", [["SET e PGE", "https://uvt2.set.rn.gov.br/#/services/certidao-negativa/emitir"]], "Certidão conjunta."], ["RS", "Rio Grande do Sul", "Sul", [["Receita Estadual", "https://www.sefaz.rs.gov.br/sat/CertidaoSitFiscalSolic.aspx"]], ""], ["RO", "Rondônia", "Norte", [["SEFIN", "https://portalcontribuinte.sefin.ro.gov.br/Publico/certidaoNegativa.jsp"], ["PGE (dívida ativa)", "https://portaldocidadao.ro.gov.br/Servico/Detalhes?id=580838c1-27b0-4986-c6b1-08dd3703ad7b"]], ""], ["RR", "Roraima", "Norte", [["SEFAZ", "https://www.sefaz.rr.gov.br/"]], "No menu de serviços da SEFAZ."], ["SC", "Santa Catarina", "Sul", [["SEF", "https://sat.sef.sc.gov.br/tax.NET/Sat.CtaCte.Web/SolicitacaoCnd.aspx"]], ""], ["SP", "São Paulo", "Sudeste", [["Fazenda e PGE", "https://www4.fazenda.sp.gov.br/SIDEB/CertidaoNegativaDebitos"]], "Certidão única desde out/2026. Login gov.br prata ou ouro."], ["SE", "Sergipe", "Nordeste", [["SEFAZ", "https://www.sefaz.se.gov.br/SitePages/emissao_certidao_negativa.aspx"]], ""], ["TO", "Tocantins", "Norte", [["SEFAZ", "https://www.sefaz.to.gov.br/cnd/com.cnd.hecwbcnd01"]], ""]];
   const REG = ["Todas", "Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
   let reg = "Todas";
@@ -355,126 +802,6 @@
     document.getElementById("ufVazio").hidden = vis.length > 0;
   }
   pintarUF();
-
-  /* ── CHAT: mesmo fluxo do site do Stratum ────────────────────────────────
-     Etapa 1: identificação (nome, e-mail, CNPJ, telefone). Etapa 2: conversa,
-     com atualização a cada 5 s. Vai para a fila de Atendimento do Kratum. */
-  /* Ligar só depois que o Kratum aceitar chamadas de lincontabilidade.com.br
-     (CORS_ORIGINS) e direcionar as conversas para a fila da LIN. */
-  const CHAT_ATIVO = false;
-  if (!CHAT_ATIVO) { document.getElementById("chatFab").remove(); document.getElementById("chatP").remove(); }
-  if (CHAT_ATIVO) {
-  const API = "https://stratum.app.br/api/site-chat";
-  const CHAVE = "lin_chat_sessao";
-  const $ = id => document.getElementById(id);
-  const fab = $("chatFab"), pnl = $("chatP"), gate = $("chatGate"), conv = $("chatConv"), bar = $("chatBar"),
-        msgs = $("chatMsgs"), scr = $("chatS"), txt = $("chatTxt"), env = $("chatEnv"), err = $("chatErr");
-  let sessao = null, timer = null, assin = "", vistas = 0, atendente = "";
-  try { sessao = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch {}
-
-  const cnpjOk = b => { const c = String(b || "").replace(/\D/g, "");
-    if (c.length !== 14 || /^(\d)\1{13}$/.test(c)) return false;
-    const dv = base => { let p = base.length === 12 ? 5 : 6, s = 0; for (const ch of base) { s += +ch * p; p = p === 2 ? 9 : p - 1; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
-    return dv(c.slice(0, 12)) === +c[12] && dv(c.slice(0, 13)) === +c[13]; };
-  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
-  const telOk = v => [10, 11].includes(String(v || "").replace(/\D/g, "").length);
-  const mCnpj = v => v.replace(/\D/g, "").slice(0, 14).replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d)/, "$1-$2");
-  const mTel = v => { const d = v.replace(/\D/g, "").slice(0, 11); return d.length <= 10 ? d.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{4})(\d)/, "$1-$2") : d.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{5})(\d)/, "$1-$2"); };
-  $("cfCnpj").addEventListener("input", e => { e.target.value = mCnpj(e.target.value); e.target.classList.remove("erro"); });
-  $("cfTel").addEventListener("input", e => { e.target.value = mTel(e.target.value); e.target.classList.remove("erro"); });
-  ["cfNome", "cfEmail"].forEach(id => $(id).addEventListener("input", e => e.target.classList.remove("erro")));
-  const erro = m => { err.textContent = m || ""; err.style.display = m ? "block" : "none"; };
-
-  fab.addEventListener("click", () => {
-    const abrir = !pnl.classList.contains("open");
-    pnl.classList.toggle("open", abrir); fab.setAttribute("aria-expanded", abrir); fab.classList.remove("nova");
-    if (abrir) { if (sessao) { mostrarConversa(); } else $("cfNome").focus(); } else parar();
-  });
-
-  gate.addEventListener("submit", async e => {
-    e.preventDefault(); erro("");
-    const nome = $("cfNome"), email = $("cfEmail"), cnpj = $("cfCnpj"), tel = $("cfTel"); let ok = true;
-    if (nome.value.trim().length < 2) { nome.classList.add("erro"); ok = false; }
-    if (!emailOk(email.value)) { email.classList.add("erro"); ok = false; }
-    if (!cnpjOk(cnpj.value)) { cnpj.classList.add("erro"); ok = false; }
-    if (!telOk(tel.value)) { tel.classList.add("erro"); ok = false; }
-    if (!ok) return;
-    const btn = $("cfBtn"); btn.disabled = true; btn.textContent = "Abrindo…";
-    try {
-      const r = await fetch(API + "/sessao", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome: nome.value.trim(), email: email.value.trim(), cnpj: cnpj.value, telefone: tel.value, website: $("cfSite").value, site: "lin" }) });
-      const j = await r.json();
-      if (!r.ok || !j.success || !j.data?.sessao_id) throw new Error(j.message || "");
-      sessao = { sessao_id: j.data.sessao_id, token: j.data.token, numero: j.data.numero };
-      try { localStorage.setItem(CHAVE, JSON.stringify(sessao)); } catch {}
-      mostrarConversa();
-    } catch (x) {
-      erro(x.message || "Não foi possível abrir o chat agora. Tente de novo em instantes.");
-    } finally { btn.disabled = false; btn.textContent = "Iniciar conversa"; }
-  });
-
-  function mostrarConversa() {
-    gate.hidden = true; conv.hidden = false; bar.classList.add("on");
-    $("chatSub").textContent = "Protocolo #" + (sessao.numero || "—");
-    $("chatProt").textContent = "Recebemos seus dados. Um especialista assume a conversa em horário comercial. Se preferir, deixe sua dúvida abaixo.";
-    puxar(); ligar(); txt.focus();
-  }
-  const urlAnexo = a => API + "/sessao/" + encodeURIComponent(sessao.sessao_id) + "/anexo/" + encodeURIComponent(a.id) + "?token=" + encodeURIComponent(sessao.token);
-  function pintar(hist) {
-    const nova = JSON.stringify(hist.map(m => [m.papel, m.texto, (m.anexos || []).map(a => a.id)]));
-    if (nova === assin) return; assin = nova;
-    msgs.innerHTML = hist.map(m => {
-      if (m.papel === "sistema") return `<div class="cn">${esc(m.texto || "")}</div>`;
-      const eu = m.papel === "usuario";
-      const quem = eu ? "Você" : m.papel === "bot" ? "Assistente LIN" : atendente ? atendente + " · LIN" : "Equipe LIN";
-      const anexos = (m.anexos || []).map(a => `<div><a href="${esc(urlAnexo(a))}" rel="noopener">Anexo: ${esc(a.nome)}</a></div>`).join("");
-      return `<div class="cm ${eu ? "eu" : "ele"}"><span class="q">${esc(quem)}</span>${esc(m.texto || "")}${anexos}</div>`;
-    }).join("");
-    scr.scrollTop = scr.scrollHeight;
-    if (!pnl.classList.contains("open") && hist.length > vistas) fab.classList.add("nova");
-    vistas = hist.length;
-  }
-  async function puxar() {
-    if (!sessao) return;
-    try {
-      const r = await fetch(API + "/sessao/" + encodeURIComponent(sessao.sessao_id) + "?token=" + encodeURIComponent(sessao.token));
-      if (r.status === 404) { try { localStorage.removeItem(CHAVE); } catch {} sessao = null; parar(); gate.hidden = false; conv.hidden = true; bar.classList.remove("on"); return; }
-      const j = await r.json(); if (!j.success) return;
-      atendente = j.data.atendente_nome || atendente;
-      if (atendente) $("chatTit").textContent = atendente;
-      pintar(j.data.historico || []);
-      if (j.data.status === "fechado") { bar.classList.remove("on"); $("chatProt").textContent = "Este atendimento foi encerrado. Obrigado pelo contato!"; parar(); }
-    } catch {}
-  }
-  const ligar = () => { parar(); timer = setInterval(puxar, 5000); };
-  const parar = () => { if (timer) { clearInterval(timer); timer = null; } };
-
-  async function enviar() {
-    const t = txt.value.trim(); if (!t || !sessao) return;
-    env.disabled = true; erro("");
-    try {
-      const r = await fetch(API + "/sessao/" + encodeURIComponent(sessao.sessao_id) + "/mensagem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: sessao.token, texto: t }) });
-      const j = await r.json(); if (!r.ok || !j.success) throw new Error(j.message || "");
-      txt.value = ""; puxar();
-    } catch (x) { erro(x.message || "Não foi possível enviar."); }
-    finally { env.disabled = false; txt.focus(); }
-  }
-  env.addEventListener("click", enviar);
-  txt.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); } });
-  $("chatClipe").addEventListener("click", () => $("chatArq").click());
-  $("chatArq").addEventListener("change", async () => {
-    const f = $("chatArq").files[0]; $("chatArq").value = ""; if (!f || !sessao) return;
-    if (f.size > 10 * 1024 * 1024) { erro(`"${f.name}" passa de 10 MB.`); return; }
-    const fd = new FormData(); fd.append("file", f); fd.append("token", sessao.token);
-    erro("Enviando " + f.name + "…");
-    try {
-      const r = await fetch(API + "/sessao/" + encodeURIComponent(sessao.sessao_id) + "/anexo", { method: "POST", body: fd });
-      const j = await r.json(); if (!r.ok || !j.success) throw new Error(j.message || "");
-      erro(""); puxar();
-    } catch (x) { erro(x.message || "Não foi possível enviar o arquivo."); }
-  });
-  if (sessao) { puxar(); setTimeout(puxar, 0); }
-  }
 }
 </script>
 </body>
