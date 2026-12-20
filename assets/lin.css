@@ -411,3 +411,6 @@ a.ot b{color:var(--cl);font-weight:500}
 .outros.o3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.outros.o3{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.outros.o3{grid-template-columns:1fr}}
+/* Sobre nós: atuação internacional */
+.dor .rota{display:block;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cc);margin-bottom:14px}
+.dor .rota i{font-style:normal;opacity:.7;margin:0 4px}
