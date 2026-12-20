@@ -17,52 +17,68 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600;62..125,900&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lin.css">
 </head>
 <body>
 
-<header>
-  <div class="util">
-    <div class="in">
-      <span class="seg mono"><a href="./#industria" style="text-decoration:none">Indústria</a> · <a href="./#transporte" style="text-decoration:none">Transporte</a></span>
-      <nav aria-label="Acessos rápidos">
-        <a href="./#consultas"><i style="background:var(--tl)"></i>Consultas úteis</a>
-        <a href="https://app.gestta.com.br" rel="noopener"><i style="background:var(--fl)"></i>Gestta · área do cliente</a>
-        <a href="https://www.dominioweb.com.br/" rel="noopener"><i style="background:#fff"></i>Domínio Web</a>
-        <a href="https://stratum.app.br/login" rel="noopener"><i style="background:var(--cl)"></i>Stratum · entrar</a>
-      </nav>
-    </div>
-  </div>
+<header id="topo">
   <div class="in bar">
     <a class="logo" href="./" aria-label="LIN, início"><img src="assets/lin-logo-branco.png" width="618" height="160" alt="LIN · Tributos, Finanças, Contabilidade"></a>
-    <nav aria-label="Principal">
-      <a class="hide-m" href="./#especialidade">Especialidade</a>
-      <a class="hide-m" href="./#incentivos">Incentivos fiscais</a>
-      <a class="hide-m" href="./#areas">Áreas</a>
-      <a href="reforma.html" aria-current="page">Reforma Tributária</a>
-      <a href="legislacao.html">Legislação</a>
-      <a class="hide-m" href="./#consultas">Consultas</a>
-      <a class="hide-m" href="./#contato">Contato</a>
-      <a class="btn btn-o btn-sm" href="https://painel.lincontabilidade.com.br/#painel_cliente" rel="noopener">Meu painel</a>
-      <a class="btn btn-w" href="https://stratum.app.br/login" rel="noopener">Entrar no Stratum</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="./#areas">Atuação</a>
+      <div class="dd">
+        <button type="button" aria-expanded="false">Segmentos<span aria-hidden="true">▾</span></button>
+        <div class="dd-p">
+          <a href="./#industria">Indústrias<small>Custo, créditos e Bloco K</small></a>
+          <a href="./#transporte">Transportes e Logística<small>CT-e, MDF-e e ICMS do frete</small></a>
+          <a href="./#agro">Agronegócio<small>Produtor rural, LCDPR e Funrural</small></a>
+          <a href="./#automotivo">Automotivo<small>Concessionárias, peças e oficinas</small></a>
+          <a href="./#varejo">Varejo e Distribuição<small>ST, margem e estoque</small></a>
+          <a href="./#servicos">Serviços<small>ISS, retenções e folha</small></a>
+          <a href="contabilidade-das-contabilidades.html">Contabilidade das Contabilidades<small>Consultoria para escritórios contábeis</small></a>
+        </div>
+      </div>
+      <a href="contabilidade-das-contabilidades.html">Para contadores</a>
+      <a href="./#erp">Sistemas</a>
+      <div class="dd">
+        <button type="button" aria-expanded="false">Conteúdo<span aria-hidden="true">▾</span></button>
+        <div class="dd-p">
+          <a href="reforma.html">Reforma Tributária<small>Calendário e o que fazer em cada fase</small></a>
+          <a href="legislacao.html">Legislação<small>Atos da Reforma, organizados por tema</small></a>
+          <a href="./#incentivos">Incentivos fiscais<small>SUDENE, INVEST-ES e COMPETE-ES</small></a>
+          <a href="./#consultas">Consultas úteis<small>Certidões e consultas num clique</small></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button type="button" aria-expanded="false">Acessos<span aria-hidden="true">▾</span></button>
+        <div class="dd-p">
+          <a href="https://painel.lincontabilidade.com.br/#painel_cliente" rel="noopener">Meu painel<small>Indicadores da sua empresa</small></a>
+          <a href="https://stratum.app.br/login" rel="noopener">Stratum<small>Entrar no sistema</small></a>
+          <a href="https://app.gestta.com.br" rel="noopener">Gestta<small>Área do cliente</small></a>
+          <a href="https://www.dominioweb.com.br/" rel="noopener">Domínio Web<small>Documentos e relatórios</small></a>
+        </div>
+      </div>
+      <a class="btn btn-k" href="./#contato">Fale com a LIN</a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="page-hero">
+  <div class="vid" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/video/transporte.jpg" data-v="transporte"></video></div>
   <div class="in">
-    <p class="kicker mono">Reforma Tributária</p>
+    <p class="k">Reforma Tributária</p>
     <h1>A transição já começou. <b>Fábrica e frota precisam estar prontas.</b></h1>
     <p class="lede">A CBS e o IBS substituem PIS, Cofins, IPI, ICMS e ISS aos poucos, entre 2026 e 2033. Cada etapa muda nota fiscal, preço, crédito e caixa. Aqui está o calendário e o que fazer em cada fase.</p>
   </div>
-  <div class="tri" aria-hidden="true"><i></i><i></i><i></i></div>
 </section>
 
-<section class="band">
+<section class="sec t-azul">
+  <div class="onda" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="f" d="M0,90 L0,62 C240,8 480,8 720,46 C960,86 1200,86 1440,22 L1440,90 Z"/><path class="l1" d="M0,74 C260,0 520,18 760,54 C1000,90 1220,72 1440,8"/><path class="l2" d="M0,36 C300,92 560,74 780,40 C1000,8 1240,26 1440,62"/></svg></div>
   <div class="in">
-    <p class="kicker mono">Calendário da transição</p>
+    <p class="k">Calendário da transição</p>
     <h2>Ano a ano, o que entra e o que sai.</h2>
     <p class="sec-lede">Base legal: Emenda Constitucional 132/2023 e Lei Complementar 214/2025. Veja todos os atos na aba <a href="legislacao.html">Legislação</a>.</p>
     <div class="tw">
@@ -83,13 +99,14 @@
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="sec t-preto">
+  <div class="onda inv" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="f" d="M0,90 L0,62 C240,8 480,8 720,46 C960,86 1200,86 1440,22 L1440,90 Z"/><path class="l1" d="M0,74 C260,0 520,18 760,54 C1000,90 1220,72 1440,8"/><path class="l2" d="M0,36 C300,92 560,74 780,40 C1000,8 1240,26 1440,62"/></svg></div>
   <div class="in">
-    <p class="kicker mono">O que muda no seu negócio</p>
+    <p class="k">O que muda no seu negócio</p>
     <h2>Para a fábrica e para a frota, os pontos que pesam no caixa.</h2>
     <div class="esp">
       <article>
-        <span class="mono" style="color:var(--mute)">Indústria</span>
+        <span class="mono" style="color:var(--tl)">Indústria</span>
         <p class="big">Crédito amplo, IPI no fim.</p>
         <p>O crédito passa a valer para quase tudo o que a empresa compra para operar, e o tributo vai para o estado onde está o cliente.</p>
         <ul>
@@ -100,7 +117,7 @@
         </ul>
       </article>
       <article>
-        <span class="mono" style="color:var(--mute)">Transporte</span>
+        <span class="mono" style="color:var(--fl)">Transporte</span>
         <p class="big">CT-e novo, crédito no diesel.</p>
         <p>O frete passa a levar IBS e CBS no CT-e, e o custo da frota vira crédito para abater do tributo.</p>
         <ul>
@@ -114,9 +131,10 @@
   </div>
 </section>
 
-<section class="band reforma">
+<section class="sec t-verde">
+  <div class="onda" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="f" d="M0,90 L0,62 C240,8 480,8 720,46 C960,86 1200,86 1440,22 L1440,90 Z"/><path class="l1" d="M0,74 C260,0 520,18 760,54 C1000,90 1220,72 1440,8"/><path class="l2" d="M0,36 C300,92 560,74 780,40 C1000,8 1240,26 1440,62"/></svg></div>
   <div class="in">
-    <p class="kicker mono">O que fazer agora</p>
+    <p class="k">O que fazer agora</p>
     <h2>Seis passos para atravessar a transição sem susto.</h2>
     <ol class="check">
       <li><b>Cadastro de produtos e serviços</b><span>Classificação de cada item no IBS e na CBS (CST e cClassTrib).</span></li>
@@ -127,7 +145,7 @@
       <li><b>Plano para os incentivos</b><span>Projetar o fim dos benefícios de ICMS e o que fica no lugar.</span></li>
     </ol>
     <div class="fim">
-      <a class="btn btn-w" href="./#contato">Fale com a LIN</a>
+      <a class="btn btn-k" href="./#contato">Fale com a LIN</a>
       <a class="btn btn-o" href="legislacao.html">Ver toda a legislação</a>
     </div>
   </div>
@@ -137,8 +155,9 @@
 <footer>
   <div class="in">
     <img src="assets/lin-logo-branco.png" width="618" height="160" alt="LIN · Tributos, Finanças, Contabilidade">
-    <p id="rodape" style="margin:0;line-height:1.6;text-align:right"><b style="color:#fff;font-weight:600">LIN Soluções para Empresas Ltda</b><br>CNPJ 20.609.209/0001-64<br>Rua Cerejeira, 280, Sala 814, Ed. Prima Città Business, Bloco I, Movelar, Linhares/ES, 29906-014<br>© 2026 LIN</p>
+    <p><b style="color:#fff;font-weight:500">LIN Soluções para Empresas Ltda</b> · CNPJ 20.609.209/0001-64 · Linhares/ES · © 2026</p>
   </div>
 </footer>
+<script src="assets/topo.js"></script>
 </body>
 </html>
